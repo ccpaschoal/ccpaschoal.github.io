@@ -25,6 +25,8 @@
 /* ── 1. Tokens ──────────────────────────────────────────────── */
 :root {
   --cubo-lado: min(80vw, 130vh); /* tamanho do quadro do cubo no computador (o cubo visível ocupa o meio dele) */
+  --cubo-x: 66vw; /* centro do cubo na tela (computador) */
+  --cubo-y: 52vh;
   /* Cores (coleção "Cores", modo Escuro). O site é todo preto, combinando com a arte da tela inicial */
   --cor-fundo: #0A0A0A;
   --cor-superficie: #141414;
@@ -277,11 +279,11 @@ button { font: inherit; color: inherit; }
    Na tela inicial ele aparece inteiro; nas outras seções o JavaScript baixa a opacidade
    e ele fica de leve no fundo (o "screen" só clareia o preto, então o texto continua legível). */
 @media (min-width: 901px) {
-  .cubo { position: fixed; z-index: 3; right: -14vw; bottom: -14vh; width: var(--cubo-lado); transition: opacity .2s linear; }
+  .cubo { position: fixed; z-index: 3; left: calc(var(--cubo-x) - var(--cubo-lado) / 2); top: calc(var(--cubo-y) - var(--cubo-lado) / 2); width: var(--cubo-lado); transition: opacity .2s linear; }
 }
 /* Com movimento reduzido nada se move: o cubo fica parado só na tela inicial */
 @media (min-width: 901px) and (prefers-reduced-motion: reduce) {
-  .cubo { position: absolute; top: calc(114vh - var(--cubo-lado)); bottom: auto; right: 0; }
+  .cubo { position: absolute; left: auto; right: 0; }
 }
 
 /* Celular e tablet: a arte vira um bloco no topo, o texto vem embaixo e o cubo depois */
@@ -457,8 +459,8 @@ button { font: inherit; color: inherit; }
 .contato__fecho { margin-top: var(--espaco-5); }
 @media (min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .contato__fecho {
-    position: absolute; z-index: 4; right: -14vw; width: var(--cubo-lado); margin: 0;
-    bottom: calc(-14vh + var(--cubo-lado) * 0.2); justify-content: center;
+    position: absolute; z-index: 4; left: calc(var(--cubo-x) - 20vw); width: 40vw; margin: 0;
+    top: calc(var(--cubo-y) + var(--cubo-lado) * 0.25); justify-content: center;
     transition: opacity 0.6s ease;
   }
   .js-cubo .tela--contato:not(.resolvido) .contato__fecho { opacity: 0; }

@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Camilla Paschoal · Content Designer, AI-assisted</title>
-  <meta name="description" content="Camilla Paschoal, content designer com IA. Crio carrosséis para Instagram e design visual no Photoshop e no Illustrator, e páginas em HTML e CSS que funcionam no celular.">
+  <title>Camilla Paschoal · Content designer | Carrosséis e sites</title>
+  <meta name="description" content="Content designer. Carrosséis para Instagram, vídeos curtos, identidade visual para redes e sites de uma página. Peça um orçamento pelo WhatsApp.">
   <meta name="author" content="Camilla Paschoal">
-  <meta name="theme-color" content="#6BA3D8">
+  <meta name="theme-color" content="#0A0A0A">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Camilla Paschoal · Content Designer, AI-assisted">
-  <meta property="og:description" content="Carrosséis de Instagram, design visual e front-end (HTML/CSS) com IA, em um estilo colorido, organizado e fácil de entender. Veja meus projetos!">
+  <meta property="og:title" content="Camilla Paschoal · Content designer">
+  <meta property="og:description" content="Carrosséis e sites que explicam o seu negócio com clareza.">
   <meta property="og:url" content="https://ccpaschoal.github.io/">
   <link rel="canonical" href="https://ccpaschoal.github.io/">
   <meta property="og:image" content="https://ccpaschoal.github.io/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Banner com o nome Camilla Paschoal em neon vermelho">
+  <meta property="og:image:alt" content="Camilla Paschoal escrito em neon coral sobre uma arte vermelha com distorção líquida">
   <meta property="og:site_name" content="Camilla Paschoal">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,23 +29,15 @@
 
   <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Segurança: só arquivos do próprio site. O hash libera apenas o script do tema abaixo (se mudar o script, gere o hash de novo) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-x842qcbN2mZ+7ZIgvmOQ8b00EGfLZee2Rib4dODedBg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <!-- Segurança: só arquivos do próprio site (nenhum script escrito dentro da página) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 
-  <!-- Aplica o tema antes de desenhar a página (evita "clarão" no modo escuro) -->
-  <script>
-    (function () {
-      try {
-        var tema = localStorage.getItem('tema');
-        if (!tema) tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', tema);
-      } catch (e) {}
-    })();
-  </script>
 
   <!-- ?v= muda a cada atualização para o navegador não usar a versão antiga guardada -->
-  <link rel="stylesheet" href="styles/style.css?v=202611110302-catalogo-cliente">
-  <script src="scripts/app.js?v=202611110302-botoes-sociais" defer></script>
+  <link rel="stylesheet" href="styles/style.css?v=202611271419">
+  <script src="scripts/vendor/gsap.min.js?v=202611271419" defer></script>
+  <script src="scripts/vendor/ScrollTrigger.min.js?v=202611271419" defer></script>
+  <script src="scripts/app.js?v=202611271419" defer></script>
 
   <script type="application/ld+json">
   {
@@ -70,1042 +62,476 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="navbar">
-    <nav class="container nav-container" aria-label="Menu principal">
-      <a href="index.html" class="nav-logo" aria-label="Recarregar página">
-        <img class="nav-logo-img" src="assets/logo-cp-96.webp" width="36" height="36" alt="" aria-hidden="true">
-        <span>Camilla Paschoal</span>
-      </a>
-
-      <ul class="nav-menu" id="nav-menu">
-        <li><a href="#sobre" class="nav-link">Sobre</a></li>
-        <li><a href="#portfolio" class="nav-link">Portfólio</a></li>
-        <li><a href="#servicos" class="nav-link">Serviços</a></li>
-        <li><a href="#diferenciais" class="nav-link">Diferencial</a></li>
-        <li><a href="catalogo.html" class="nav-link">Catálogo</a></li>
-        <li><a href="#contato" class="nav-link">Contato</a></li>
+  <header class="topo">
+    <a class="topo__marca" href="#inicio">Camilla Paschoal</a>
+    <nav class="topo__nav" aria-label="Menu principal">
+      <button class="topo__abrir" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="topo__menu" id="menu">
+        <li><a href="#sites">Sites</a></li>
+        <li><a href="#carrosseis">Carrosséis</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#contato">Contato</a></li>
       </ul>
-
-      <div class="nav-actions">
-        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Modo escuro">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </button>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
     </nav>
-    <span class="scroll-progress" aria-hidden="true"></span>
   </header>
 
-  <main class="container" id="conteudo" tabindex="-1">
+  <main id="conteudo" tabindex="-1">
 
-    <!-- Topo: texto, celular e faixa de posts num quadrado só -->
-    <section class="section screen tile hero-screen" id="inicio" aria-labelledby="hero-title">
-      <div class="hero">
-      <div class="hero-content">
-        <span class="sticker sticker--amarelo" style="--r:8deg; top:10px; right:12px;" aria-hidden="true">100% feito com café ☕</span>
-        <span class="hero-tag">✨ Content Designer, AI-assisted</span>
-        <h1 id="hero-title" class="hero-title">
-          <span class="line"><span>Ideias criativas</span></span>
-          <span class="line"><span>merecem <em>boas</em></span></span>
-          <span class="line"><span><em>apresentações.</em></span></span>
-        </h1>
-        <p class="hero-text">Transformo ideias em posts, carrosséis e stories que fazem o povo parar de rolar o feed. 👀</p>
-        <div class="hero-buttons">
-          <a href="#portfolio" class="btn btn-primary">
-            Conheça meu trabalho
-            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a href="#contato" class="btn btn-outline">Vamos conversar</a>
-        </div>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="phone hero-phone">
-          <div class="phone-screen">
-            <div class="phone-header">
-              <img src="assets/avatar-real.jpg" alt="" width="28" height="28">
-              <span>camillapaschoal</span>
-            </div>
-            <div class="phone-media">
-              <img class="is-active" src="assets/carrosseis/3-nem-todo-comportamento/capa-thumb.webp" alt="">
-              <img data-src="assets/carrosseis/1-quem-e-vanessa-chaves/capa-thumb.webp" alt="">
-              <img data-src="assets/carrosseis/2-calma-em-casa/capa-thumb.webp" alt="">
-              <img data-src="assets/carrosseis/2-nao-gritar/capa-thumb.webp" alt="">
-              <img data-src="assets/carrosseis/3-autismo-e-comunicacao/capa-thumb.webp" alt="">
-              <img data-src="assets/carrosseis/1-maior-dificuldade/capa-thumb.webp" alt="">
-              <img data-src="assets/carrosseis/4-e-quem-cuida-da-mae/capa-thumb.webp" alt="">
-              <img data-src="assets/carrosseis/2-conhecendo-nosso-espaco/capa-thumb.webp" alt="">
-            </div>
-            <div class="phone-actions">
-              <span class="phone-like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
-              <svg class="phone-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            </div>
-            <div class="phone-dots"></div>
-            <p class="phone-caption"><strong>camillapaschoal</strong> Novo carrossel no ar ✨</p>
-            <div class="phone-skeleton"><span></span><span></span></div>
+    <!-- 1. Tela inicial: a arte com o nome em neon ocupa a tela; o texto fica embaixo do nome.
+         No computador ela fica presa enquanto o cubo se monta -->
+    <section class="tela tela--inicio" id="inicio" aria-labelledby="titulo-inicio">
+      <picture class="inicio__arte">
+        <source media="(max-width: 760px)" srcset="assets/inicio/arte-celular.webp" width="800" height="939">
+        <img src="assets/inicio/arte-1600.webp" srcset="assets/inicio/arte-1600.webp 1600w, assets/inicio/arte-2400.webp 2423w" sizes="100vw" width="1600" height="891" alt="Camilla Paschoal, escrito em neon coral sobre uma imagem vermelha com distorção líquida." fetchpriority="high" decoding="async">
+      </picture>
+      <div class="tela__conteudo inicio">
+        <div class="inicio__texto">
+          <p class="rotulo rotulo--destaque">Content designer</p>
+          <h1 id="titulo-inicio" class="inicio__frase">Carrosséis e sites que explicam o seu negócio com clareza.</h1>
+          <p class="inicio__apoio">Faço a arte no Photoshop e no Illustrator, o código em HTML e CSS, e uso IA para testar ideias e entregar mais rápido.</p>
+          <div class="acoes">
+            <a class="botao" href="#sites">Ver trabalhos</a>
+            <a class="link" href="#contato">Pedir orçamento</a>
           </div>
         </div>
-        <span class="hero-chip chip-1">📚 Carrosséis</span>
-        <span class="hero-chip chip-2">📱 Posts &amp; Stories</span>
-      </div>
-      </div>
-
-      <!-- Faixa com os posts passando (montada pelo JS a partir dos carrosséis) -->
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track"></div>
       </div>
     </section>
+    <!-- Cubo neon. No computador fica fixo e aparece de leve por trás de todas as seções -->
+    <figure class="cubo" aria-hidden="true">
+      <canvas class="cubo__canvas" width="1080" height="1080"></canvas>
+      <img class="cubo__final" src="assets/cubo/final.webp" width="640" height="640" alt="">
+    </figure>
+    <!-- Espaço transparente: é o "tempo de rolagem" em que o cubo se monta antes da próxima tela subir -->
+    <div class="tempo-cubo" aria-hidden="true"></div>
 
-    <!-- Sobre -->
-    <section class="section screen tile" id="sobre" aria-labelledby="sobre-title">
-      <div class="section-header">
-        <h2 class="section-title" id="sobre-title">Oi, eu sou a Camilla!</h2>
-      </div>
-
-      <div class="about">
-        <div class="about-photo">
-          <span class="sticker sticker--rosa" style="--r:-10deg; top:-6px; left:-8px;" aria-hidden="true">oiê! 👋</span>
-          <img src="assets/avatar-real.jpg" alt="Foto de Camilla Paschoal sorrindo" class="avatar" width="640" height="640" loading="lazy" decoding="async">
-        </div>
-
-        <div class="about-content">
-          <p>Sou content designer e crio conteúdo visual para Instagram, principalmente carrosséis, que dá vontade de ler (e de salvar).</p>
-          <p>Uno produção própria em Photoshop e HTML/CSS com uso estratégico de IA para entregar rápido e testar ideias, sempre num estilo colorido, organizado e fácil de entender. Já atendi 3 clientes com esse formato. Inglês fluente (C1).</p>
-          <p>Toda marca tem uma história. Eu ajudo ela a chegar mais longe.</p>
-          <p class="about-highlight">Spoiler: aqui nenhum projeto sai igual ao outro. ✨</p>
-          <div class="about-tools">
-            <span class="about-tools-label">Crio com</span>
-            <ul class="site-tags">
-              <li>Adobe Photoshop</li>
-              <li>Adobe Illustrator</li>
+    <!-- 2. Sites, num letreiro que pausa com o mouse -->
+    <section class="tela" id="sites" aria-labelledby="titulo-sites">
+      <div class="tela__conteudo">
+        <header class="cabecalho">
+          <div>
+            <p class="rotulo rotulo--destaque"><span class="rotulo__passo" aria-hidden="true">01/06</span>Sites</p>
+            <h2 id="titulo-sites" class="titulo">Sites que criei</h2>
+          </div>
+          <div class="cabecalho__lado">
+            <p class="cabecalho__apoio">Quatro sites no ar, feitos do zero em HTML, CSS e JavaScript.</p>
+            <!-- Estudos de caso: cada botão abre uma janela com problema, o que foi feito e resultado -->
+            <div class="casos">
+              <p class="rotulo">Estudos de caso</p>
+              <ul class="casos__lista">
+                <li><button class="link caso-abrir" type="button" data-caso="caso-vanessa">Vanessa Chaves</button></li>
+                <li><button class="link caso-abrir" type="button" data-caso="caso-aconchego">Aconchego</button></li>
+                <li><button class="link caso-abrir" type="button" data-caso="caso-chapa">Chapa 62</button></li>
+              </ul>
+            </div>
+          </div>
+        </header>
+        <div class="letreiro">
+          <div class="letreiro__trilho">
+            <ul class="letreiro__grupo">
+            <li>
+              <a class="site" href="https://aconchegoeventos.pages.dev" target="_blank" rel="noopener noreferrer">
+                <img src="assets/sites/aconchego-700.webp" srcset="assets/sites/aconchego-700.webp 700w, assets/sites/aconchego.webp 1400w" sizes="(max-width: 760px) 80vw, 560px" width="700" height="450" alt="Site do Aconchego Festas e Eventos no computador e no celular" loading="lazy" decoding="async">
+                <span class="site__nome">Aconchego Festas e Eventos <span aria-hidden="true">↗</span><span class="visualmente-oculto"> (abre em nova aba)</span></span>
+                <span class="site__desc">Salão de festas que recebe reservas pelo site, com calendário de datas livres.</span>
+              </a>
+            </li>
+            <li>
+              <a class="site" href="https://ccpaschoal.github.io/vanessachavestdah/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/sites/vanessa-700.webp" srcset="assets/sites/vanessa-700.webp 700w, assets/sites/vanessa.webp 1400w" sizes="(max-width: 760px) 80vw, 560px" width="700" height="450" alt="Site da Vanessa Chaves no computador e no celular" loading="lazy" decoding="async">
+                <span class="site__nome">Vanessa Chaves · TDAH e TEA <span aria-hidden="true">↗</span><span class="visualmente-oculto"> (abre em nova aba)</span></span>
+                <span class="site__desc">Orientadora parental em TDAH e TEA. O site leva a família direto para o WhatsApp.</span>
+              </a>
+            </li>
+            <li>
+              <a class="site" href="https://ccpaschoal.github.io/hamburgueria/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/sites/chapa-700.webp" srcset="assets/sites/chapa-700.webp 700w, assets/sites/chapa.webp 1400w" sizes="(max-width: 760px) 80vw, 560px" width="700" height="450" alt="Site da hamburgueria Chapa 62 no computador e no celular" loading="lazy" decoding="async">
+                <span class="site__nome">Chapa 62 · Hamburgueria <span aria-hidden="true">↗</span><span class="visualmente-oculto"> (abre em nova aba)</span></span>
+                <span class="site__desc">Hamburgueria com cardápio online. O pedido chega pronto no WhatsApp.</span>
+              </a>
+            </li>
+            <li>
+              <a class="site" href="https://lojaaura.pages.dev/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/sites/aura-700.webp" srcset="assets/sites/aura-700.webp 700w, assets/sites/aura.webp 1400w" sizes="(max-width: 760px) 80vw, 560px" width="700" height="450" alt="Loja AURA no computador e no celular" loading="lazy" decoding="async">
+                <span class="site__nome">AURA · Loja de fone <span aria-hidden="true">↗</span><span class="visualmente-oculto"> (abre em nova aba)</span></span>
+                <span class="site__desc">Loja de um produto só, com o endereço preenchido pelo CEP.</span>
+              </a>
+            </li>
+            </ul>
+            <!-- Cópia para o letreiro emendar sem buraco. Fica escondida de leitores de tela e do Tab -->
+            <ul class="letreiro__grupo" aria-hidden="true">
+            <li>
+              <a class="site" href="https://aconchegoeventos.pages.dev" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                <img src="assets/sites/aconchego-700.webp" srcset="assets/sites/aconchego-700.webp 700w, assets/sites/aconchego.webp 1400w" sizes="(max-width: 760px) 80vw, 560px" width="700" height="450" alt="" loading="lazy" decoding="async">
+                <span class="site__nome">Aconchego Festas e Eventos <span aria-hidden="true">↗</span><span class="visualmente-oculto"> (abre em nova aba)</span></span>
+                <span class="site__desc">Salão de festas que recebe reservas pelo site, com calendário de datas livres.</span>
+              </a>
+            </li>
+            <li>
+              <a class="site" href="https://ccpaschoal.github.io/vanessachavestdah/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                <img src="assets/sites/vanessa-700.webp" srcset="assets/sites/vanessa-700.webp 700w, assets/sites/vanessa.webp 1400w" sizes="(max-width: 760px) 80vw, 560px" width="700" height="450" alt="" loading="lazy" decoding="async">
+                <span class="site__nome">Vanessa Chaves · TDAH e TEA <span aria-hidden="true">↗</span><span class="visualmente-oculto"> (abre em nova aba)</span></span>
+                <span class="site__desc">Orientadora parental em TDAH e TEA. O site leva a família direto para o WhatsApp.</span>
+              </a>
+            </li>
+            <li>
+              <a class="site" href="https://ccpaschoal.github.io/hamburgueria/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                <img src="assets/sites/chapa-700.webp" srcset="assets/sites/chapa-700.webp 700w, assets/sites/chapa.webp 1400w" sizes="(max-width: 760px) 80vw, 560px" width="700" height="450" alt="" loading="lazy" decoding="async">
+                <span class="site__nome">Chapa 62 · Hamburgueria <span aria-hidden="true">↗</span><span class="visualmente-oculto"> (abre em nova aba)</span></span>
+                <span class="site__desc">Hamburgueria com cardápio online. O pedido chega pronto no WhatsApp.</span>
+              </a>
+            </li>
+            <li>
+              <a class="site" href="https://lojaaura.pages.dev/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                <img src="assets/sites/aura-700.webp" srcset="assets/sites/aura-700.webp 700w, assets/sites/aura.webp 1400w" sizes="(max-width: 760px) 80vw, 560px" width="700" height="450" alt="" loading="lazy" decoding="async">
+                <span class="site__nome">AURA · Loja de fone <span aria-hidden="true">↗</span><span class="visualmente-oculto"> (abre em nova aba)</span></span>
+                <span class="site__desc">Loja de um produto só, com o endereço preenchido pelo CEP.</span>
+              </a>
+            </li>
             </ul>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="stats">
-        <div class="stat">
-          <span class="stat-number" data-count="projects">14</span>
-          <span class="stat-label">projetos no portfólio</span>
+    <!-- 3. Carrosséis: só a capa. A capa abre o carrossel completo -->
+    <section class="secao" id="carrosseis" aria-labelledby="titulo-carrosseis">
+      <header class="cabecalho">
+        <div>
+          <p class="rotulo rotulo--destaque"><span class="rotulo__passo" aria-hidden="true">02/06</span>Carrosséis</p>
+          <h2 id="titulo-carrosseis" class="titulo">Carrosséis para Instagram</h2>
         </div>
-        <div class="stat">
-          <span class="stat-number" data-count="slides">99</span>
-          <span class="stat-label">slides criados</span>
+        <p class="cabecalho__apoio">Onze carrosséis entre conteúdo educativo, lançamento de produto e apresentação de marca. Abra a capa para ver todos os slides.</p>
+      </header>
+      <ul class="capas">
+        <li>
+          <button type="button" class="capa" data-titulo="Minha apresentação" data-slides="[[&quot;assets/carrosseis/0-apresentacao/1.webp&quot;, &quot;Apresentação Camilla Paschoal: slide 1 de 6&quot;], [&quot;assets/carrosseis/0-apresentacao/2.webp&quot;, &quot;Apresentação Camilla Paschoal: slide 2 de 6&quot;], [&quot;assets/carrosseis/0-apresentacao/3.webp&quot;, &quot;Apresentação Camilla Paschoal: slide 3 de 6&quot;], [&quot;assets/carrosseis/0-apresentacao/4.webp&quot;, &quot;Apresentação Camilla Paschoal: slide 4 de 6&quot;], [&quot;assets/carrosseis/0-apresentacao/5.webp&quot;, &quot;Apresentação Camilla Paschoal: slide 5 de 6&quot;], [&quot;assets/carrosseis/0-apresentacao/6.webp&quot;, &quot;Apresentação Camilla Paschoal: slide 6 de 6&quot;]]">
+            <img src="assets/carrosseis/0-apresentacao/1-thumb.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
+            <span class="capa__titulo">Minha apresentação</span>
+            <span class="capa__meta">Apresentação pessoal, panorâmico · 6 slides</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="capa" data-titulo="AURA · Lançamento do fone" data-slides="[[&quot;assets/carrosseis/5-aura/capa.webp&quot;, &quot;AURA: capa com o logo dourado e os fones branco e preto&quot;], [&quot;assets/carrosseis/5-aura/1.webp&quot;, &quot;AURA: 35 horas de bateria total, carga rápida de 15 minutos para 2 horas de som&quot;], [&quot;assets/carrosseis/5-aura/2.webp&quot;, &quot;AURA: conexão ultraestável, Bluetooth 6.0, 4,9 g e resistente a suor e chuva&quot;], [&quot;assets/carrosseis/5-aura/contracapa.webp&quot;, &quot;AURA: garanta o seu UGREEN HiTune S3 Air&quot;]]">
+            <img src="assets/carrosseis/5-aura/capa-thumb.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
+            <span class="capa__titulo">AURA · Lançamento do fone</span>
+            <span class="capa__meta">Lançamento de produto · AURA · 4 slides</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="capa" data-titulo="Neuroplasticidade" data-slides="[[&quot;assets/carrosseis/4-neuroplasticidade/capa.webp&quot;, &quot;Neuroplasticidade: capa&quot;], [&quot;assets/carrosseis/4-neuroplasticidade/1.webp&quot;, &quot;Neuroplasticidade: slide 1&quot;], [&quot;assets/carrosseis/4-neuroplasticidade/2.webp&quot;, &quot;Neuroplasticidade: slide 2&quot;], [&quot;assets/carrosseis/4-neuroplasticidade/3.webp&quot;, &quot;Neuroplasticidade: slide 3&quot;], [&quot;assets/carrosseis/4-neuroplasticidade/4.webp&quot;, &quot;Neuroplasticidade: slide 4&quot;], [&quot;assets/carrosseis/4-neuroplasticidade/5.webp&quot;, &quot;Neuroplasticidade: slide 5&quot;], [&quot;assets/carrosseis/4-neuroplasticidade/6.webp&quot;, &quot;Neuroplasticidade: slide 6&quot;], [&quot;assets/carrosseis/4-neuroplasticidade/7.webp&quot;, &quot;Neuroplasticidade: slide 7&quot;], [&quot;assets/carrosseis/4-neuroplasticidade/8.webp&quot;, &quot;Neuroplasticidade: slide 8&quot;], [&quot;assets/carrosseis/4-neuroplasticidade/contracapa.webp&quot;, &quot;Neuroplasticidade: contracapa&quot;], [&quot;assets/carrosseis/4-neuroplasticidade/contato.webp&quot;, &quot;Neuroplasticidade: contato&quot;]]">
+            <img src="assets/carrosseis/4-neuroplasticidade/capa-thumb.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="capa__titulo">Neuroplasticidade</span>
+            <span class="capa__meta">Conteúdo educativo · Vanessa Chaves · 11 slides</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="capa" data-titulo="Nem Todo Comportamento" data-slides="[[&quot;assets/carrosseis/3-nem-todo-comportamento/capa.webp&quot;, &quot;Nem Todo Comportamento: capa&quot;], [&quot;assets/carrosseis/3-nem-todo-comportamento/1.webp&quot;, &quot;Nem Todo Comportamento: slide 1&quot;], [&quot;assets/carrosseis/3-nem-todo-comportamento/2.webp&quot;, &quot;Nem Todo Comportamento: slide 2&quot;], [&quot;assets/carrosseis/3-nem-todo-comportamento/3.webp&quot;, &quot;Nem Todo Comportamento: slide 3&quot;], [&quot;assets/carrosseis/3-nem-todo-comportamento/4.webp&quot;, &quot;Nem Todo Comportamento: slide 4&quot;], [&quot;assets/carrosseis/3-nem-todo-comportamento/5.webp&quot;, &quot;Nem Todo Comportamento: slide 5&quot;], [&quot;assets/carrosseis/3-nem-todo-comportamento/6.webp&quot;, &quot;Nem Todo Comportamento: slide 6&quot;], [&quot;assets/carrosseis/3-nem-todo-comportamento/7.webp&quot;, &quot;Nem Todo Comportamento: slide 7&quot;], [&quot;assets/carrosseis/3-nem-todo-comportamento/8.webp&quot;, &quot;Nem Todo Comportamento: slide 8&quot;], [&quot;assets/carrosseis/3-nem-todo-comportamento/contato.webp&quot;, &quot;Nem Todo Comportamento: contato&quot;], [&quot;assets/carrosseis/3-nem-todo-comportamento/contracapa.webp&quot;, &quot;Nem Todo Comportamento: contracapa&quot;]]">
+            <img src="assets/carrosseis/3-nem-todo-comportamento/capa-thumb.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="capa__titulo">Nem Todo Comportamento</span>
+            <span class="capa__meta">Conteúdo educativo, série · Vanessa Chaves · 11 slides</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="capa" data-titulo="Quem é Vanessa Chaves" data-slides="[[&quot;assets/carrosseis/1-quem-e-vanessa-chaves/capa.webp&quot;, &quot;Quem é Vanessa Chaves: capa&quot;], [&quot;assets/carrosseis/1-quem-e-vanessa-chaves/1.webp&quot;, &quot;Quem é Vanessa Chaves: slide 1&quot;], [&quot;assets/carrosseis/1-quem-e-vanessa-chaves/2.webp&quot;, &quot;Quem é Vanessa Chaves: slide 2&quot;], [&quot;assets/carrosseis/1-quem-e-vanessa-chaves/3.webp&quot;, &quot;Quem é Vanessa Chaves: slide 3&quot;], [&quot;assets/carrosseis/1-quem-e-vanessa-chaves/4.webp&quot;, &quot;Quem é Vanessa Chaves: slide 4&quot;], [&quot;assets/carrosseis/1-quem-e-vanessa-chaves/5.webp&quot;, &quot;Quem é Vanessa Chaves: slide 5&quot;], [&quot;assets/carrosseis/1-quem-e-vanessa-chaves/6.webp&quot;, &quot;Quem é Vanessa Chaves: slide 6&quot;], [&quot;assets/carrosseis/1-quem-e-vanessa-chaves/7.webp&quot;, &quot;Quem é Vanessa Chaves: slide 7&quot;], [&quot;assets/carrosseis/1-quem-e-vanessa-chaves/8.webp&quot;, &quot;Quem é Vanessa Chaves: slide 8&quot;], [&quot;assets/carrosseis/1-quem-e-vanessa-chaves/9.webp&quot;, &quot;Quem é Vanessa Chaves: slide 9&quot;], [&quot;assets/carrosseis/1-quem-e-vanessa-chaves/contato.webp&quot;, &quot;Quem é Vanessa Chaves: contato&quot;], [&quot;assets/carrosseis/1-quem-e-vanessa-chaves/contracapa.webp&quot;, &quot;Quem é Vanessa Chaves: contracapa&quot;]]">
+            <img src="assets/carrosseis/1-quem-e-vanessa-chaves/capa-thumb.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="capa__titulo">Quem é Vanessa Chaves</span>
+            <span class="capa__meta">Apresentação profissional · Vanessa Chaves · 12 slides</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="capa" data-titulo="Calma em Casa" data-slides="[[&quot;assets/carrosseis/2-calma-em-casa/capa.webp&quot;, &quot;Calma em Casa: capa&quot;], [&quot;assets/carrosseis/2-calma-em-casa/1.webp&quot;, &quot;Calma em Casa: slide 1&quot;], [&quot;assets/carrosseis/2-calma-em-casa/2.webp&quot;, &quot;Calma em Casa: slide 2&quot;], [&quot;assets/carrosseis/2-calma-em-casa/3.webp&quot;, &quot;Calma em Casa: slide 3&quot;], [&quot;assets/carrosseis/2-calma-em-casa/4.webp&quot;, &quot;Calma em Casa: slide 4&quot;], [&quot;assets/carrosseis/2-calma-em-casa/5.webp&quot;, &quot;Calma em Casa: slide 5&quot;], [&quot;assets/carrosseis/2-calma-em-casa/6.webp&quot;, &quot;Calma em Casa: slide 6&quot;], [&quot;assets/carrosseis/2-calma-em-casa/7.webp&quot;, &quot;Calma em Casa: slide 7&quot;], [&quot;assets/carrosseis/2-calma-em-casa/8.webp&quot;, &quot;Calma em Casa: slide 8&quot;], [&quot;assets/carrosseis/2-calma-em-casa/contato.webp&quot;, &quot;Calma em Casa: contato&quot;], [&quot;assets/carrosseis/2-calma-em-casa/contracapa.webp&quot;, &quot;Calma em Casa: contracapa&quot;]]">
+            <img src="assets/carrosseis/2-calma-em-casa/capa-thumb.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="capa__titulo">Calma em Casa</span>
+            <span class="capa__meta">Guia de bem-estar · Vanessa Chaves · 11 slides</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="capa" data-titulo="Não Gritar" data-slides="[[&quot;assets/carrosseis/2-nao-gritar/capa.webp&quot;, &quot;Não Gritar: capa&quot;], [&quot;assets/carrosseis/2-nao-gritar/1.webp&quot;, &quot;Não Gritar: slide 1&quot;], [&quot;assets/carrosseis/2-nao-gritar/2.webp&quot;, &quot;Não Gritar: slide 2&quot;], [&quot;assets/carrosseis/2-nao-gritar/3.webp&quot;, &quot;Não Gritar: slide 3&quot;], [&quot;assets/carrosseis/2-nao-gritar/4.webp&quot;, &quot;Não Gritar: slide 4&quot;], [&quot;assets/carrosseis/2-nao-gritar/5.webp&quot;, &quot;Não Gritar: slide 5&quot;], [&quot;assets/carrosseis/2-nao-gritar/6.webp&quot;, &quot;Não Gritar: slide 6&quot;], [&quot;assets/carrosseis/2-nao-gritar/7.webp&quot;, &quot;Não Gritar: slide 7&quot;], [&quot;assets/carrosseis/2-nao-gritar/8.webp&quot;, &quot;Não Gritar: slide 8&quot;], [&quot;assets/carrosseis/2-nao-gritar/9.webp&quot;, &quot;Não Gritar: slide 9&quot;], [&quot;assets/carrosseis/2-nao-gritar/contato.webp&quot;, &quot;Não Gritar: contato&quot;], [&quot;assets/carrosseis/2-nao-gritar/contracapa.webp&quot;, &quot;Não Gritar: contracapa&quot;]]">
+            <img src="assets/carrosseis/2-nao-gritar/capa-thumb.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="capa__titulo">Não Gritar</span>
+            <span class="capa__meta">Orientação comportamental · Vanessa Chaves · 12 slides</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="capa" data-titulo="Autismo e Comunicação" data-slides="[[&quot;assets/carrosseis/3-autismo-e-comunicacao/capa.webp&quot;, &quot;Autismo e Comunicação: capa&quot;], [&quot;assets/carrosseis/3-autismo-e-comunicacao/1.webp&quot;, &quot;Autismo e Comunicação: slide 1&quot;], [&quot;assets/carrosseis/3-autismo-e-comunicacao/2.webp&quot;, &quot;Autismo e Comunicação: slide 2&quot;], [&quot;assets/carrosseis/3-autismo-e-comunicacao/3.webp&quot;, &quot;Autismo e Comunicação: slide 3&quot;], [&quot;assets/carrosseis/3-autismo-e-comunicacao/4.webp&quot;, &quot;Autismo e Comunicação: slide 4&quot;], [&quot;assets/carrosseis/3-autismo-e-comunicacao/5.webp&quot;, &quot;Autismo e Comunicação: slide 5&quot;], [&quot;assets/carrosseis/3-autismo-e-comunicacao/6.webp&quot;, &quot;Autismo e Comunicação: slide 6&quot;], [&quot;assets/carrosseis/3-autismo-e-comunicacao/7.webp&quot;, &quot;Autismo e Comunicação: slide 7&quot;], [&quot;assets/carrosseis/3-autismo-e-comunicacao/8.webp&quot;, &quot;Autismo e Comunicação: slide 8&quot;], [&quot;assets/carrosseis/3-autismo-e-comunicacao/9.webp&quot;, &quot;Autismo e Comunicação: slide 9&quot;], [&quot;assets/carrosseis/3-autismo-e-comunicacao/contato.webp&quot;, &quot;Autismo e Comunicação: contato&quot;], [&quot;assets/carrosseis/3-autismo-e-comunicacao/contracapa.webp&quot;, &quot;Autismo e Comunicação: contracapa&quot;]]">
+            <img src="assets/carrosseis/3-autismo-e-comunicacao/capa-thumb.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="capa__titulo">Autismo e Comunicação</span>
+            <span class="capa__meta">Conteúdo educativo · Vanessa Chaves · 12 slides</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="capa" data-titulo="Ser mãe atípica é…" data-slides="[[&quot;assets/carrosseis/1-maior-dificuldade/capa.webp&quot;, &quot;Ser mãe atípica é: capa&quot;], [&quot;assets/carrosseis/1-maior-dificuldade/1.webp&quot;, &quot;Ser mãe atípica é: slide 1&quot;], [&quot;assets/carrosseis/1-maior-dificuldade/2.webp&quot;, &quot;Ser mãe atípica é: slide 2&quot;], [&quot;assets/carrosseis/1-maior-dificuldade/3.webp&quot;, &quot;Ser mãe atípica é: slide 3&quot;], [&quot;assets/carrosseis/1-maior-dificuldade/4.webp&quot;, &quot;Ser mãe atípica é: slide 4&quot;], [&quot;assets/carrosseis/1-maior-dificuldade/5.webp&quot;, &quot;Ser mãe atípica é: slide 5&quot;], [&quot;assets/carrosseis/1-maior-dificuldade/6.webp&quot;, &quot;Ser mãe atípica é: slide 6&quot;], [&quot;assets/carrosseis/1-maior-dificuldade/contato.webp&quot;, &quot;Ser mãe atípica é: contato&quot;], [&quot;assets/carrosseis/1-maior-dificuldade/contracapa.webp&quot;, &quot;Ser mãe atípica é: contracapa&quot;]]">
+            <img src="assets/carrosseis/1-maior-dificuldade/capa-thumb.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="capa__titulo">Ser mãe atípica é…</span>
+            <span class="capa__meta">Orientação parental · Vanessa Chaves · 9 slides</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="capa" data-titulo="E quem cuida da mãe?" data-slides="[[&quot;assets/carrosseis/4-e-quem-cuida-da-mae/capa.webp&quot;, &quot;E quem cuida da mãe: capa&quot;], [&quot;assets/carrosseis/4-e-quem-cuida-da-mae/1.webp&quot;, &quot;E quem cuida da mãe: slide 1&quot;], [&quot;assets/carrosseis/4-e-quem-cuida-da-mae/2.webp&quot;, &quot;E quem cuida da mãe: slide 2&quot;], [&quot;assets/carrosseis/4-e-quem-cuida-da-mae/3.webp&quot;, &quot;E quem cuida da mãe: slide 3&quot;], [&quot;assets/carrosseis/4-e-quem-cuida-da-mae/4.webp&quot;, &quot;E quem cuida da mãe: slide 4&quot;], [&quot;assets/carrosseis/4-e-quem-cuida-da-mae/5.webp&quot;, &quot;E quem cuida da mãe: slide 5&quot;], [&quot;assets/carrosseis/4-e-quem-cuida-da-mae/6.webp&quot;, &quot;E quem cuida da mãe: slide 6&quot;], [&quot;assets/carrosseis/4-e-quem-cuida-da-mae/7.webp&quot;, &quot;E quem cuida da mãe: slide 7&quot;], [&quot;assets/carrosseis/4-e-quem-cuida-da-mae/8.webp&quot;, &quot;E quem cuida da mãe: slide 8&quot;], [&quot;assets/carrosseis/4-e-quem-cuida-da-mae/contato.webp&quot;, &quot;E quem cuida da mãe: contato&quot;], [&quot;assets/carrosseis/4-e-quem-cuida-da-mae/contracapa.webp&quot;, &quot;E quem cuida da mãe: contracapa&quot;]]">
+            <img src="assets/carrosseis/4-e-quem-cuida-da-mae/capa-thumb.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="capa__titulo">E quem cuida da mãe?</span>
+            <span class="capa__meta">Orientação parental · Vanessa Chaves · 11 slides</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="capa" data-titulo="Conhecendo Nosso Espaço" data-slides="[[&quot;assets/carrosseis/2-conhecendo-nosso-espaco/capa.webp&quot;, &quot;Conhecendo Nosso Espaço: capa&quot;], [&quot;assets/carrosseis/2-conhecendo-nosso-espaco/prancheta-1.webp&quot;, &quot;Conhecendo Nosso Espaço: slide 1&quot;], [&quot;assets/carrosseis/2-conhecendo-nosso-espaco/prancheta-2.webp&quot;, &quot;Conhecendo Nosso Espaço: slide 2&quot;], [&quot;assets/carrosseis/2-conhecendo-nosso-espaco/prancheta-3.webp&quot;, &quot;Conhecendo Nosso Espaço: slide 3&quot;], [&quot;assets/carrosseis/2-conhecendo-nosso-espaco/prancheta-4.webp&quot;, &quot;Conhecendo Nosso Espaço: slide 4&quot;], [&quot;assets/carrosseis/2-conhecendo-nosso-espaco/contracapa.webp&quot;, &quot;Conhecendo Nosso Espaço: contracapa&quot;]]">
+            <img src="assets/carrosseis/2-conhecendo-nosso-espaco/capa-thumb.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="capa__titulo">Conhecendo Nosso Espaço</span>
+            <span class="capa__meta">Apresentação de espaço · 6 slides</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. Sobre -->
+    <section class="tela" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="tela__conteudo sobre">
+        <div>
+          <p class="rotulo rotulo--destaque"><span class="rotulo__passo" aria-hidden="true">03/06</span>Sobre</p>
+          <h2 id="titulo-sobre" class="titulo">Sobre mim</h2>
         </div>
-        <div class="stat">
-          <span class="stat-number" data-count="6">6</span>
-          <span class="stat-label">tipos de serviço</span>
+        <div class="sobre__texto">
+          <p>Sou content designer. Organizo a informação de um negócio e transformo em carrosséis para Instagram e em sites simples de navegar.</p>
+          <p>Faço a arte no Photoshop e no Illustrator e uso IA para testar variações antes de fechar a versão final. Atendi três clientes nesse formato e trabalho também em inglês (C1).</p>
+          <ul class="principios">
+            <li><h3>Uma mensagem por peça</h3><p>Antes de desenhar, defino a única coisa que o leitor precisa levar.</p></li>
+            <li><h3>A marca vem antes do estilo</h3><p>Cores, fontes e tom seguem o negócio, não a tendência do momento.</p></li>
+            <li><h3>Leitura no celular</h3><p>Textos curtos e hierarquia pensada para a tela pequena.</p></li>
+            <li><h3>Revisão de texto e de arte</h3><p>Ortografia, contraste e alinhamento conferidos antes da entrega.</p></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Portfólio -->
-    <section class="section" id="portfolio" aria-labelledby="portfolio-title">
-      <div class="section-header tile screen">
-        <span class="sticker sticker--azul" style="--r:6deg;" aria-hidden="true">arrasta pro lado →</span>
-        <h2 class="section-title" id="portfolio-title">Um pouco do que eu crio</h2>
-        <p class="section-subtitle">Cada projeto tem sua cara e seu jeito de comunicar. Dá uma espiada:</p>
-        <span class="section-hint">🔍 Toque em uma imagem para ampliar</span>
-      </div>
-
-      <!-- Sites: o destaque do portfólio -->
-      <article class="sites tile screen" aria-labelledby="sites-title">
-        <div class="carousel-header">
+    <!-- 5. Serviços -->
+    <section class="tela" id="servicos" aria-labelledby="titulo-servicos">
+      <div class="tela__conteudo">
+        <header class="cabecalho">
           <div>
-            <span class="carousel-badge">Destaque · Web Design</span>
-            <h3 id="sites-title">Sites que eu criei</h3>
-            <p class="carousel-meta">Do layout ao site no ar, pensados primeiro para o celular</p>
+            <p class="rotulo rotulo--destaque"><span class="rotulo__passo" aria-hidden="true">04/06</span>Serviços</p>
+            <h2 id="titulo-servicos" class="titulo">O que eu faço</h2>
           </div>
-        </div>
-        <div class="sites-grid">
-          <article class="site-card">
-            <a class="site-shot" href="https://aconchegoeventos.pages.dev" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img src="assets/sites/aconchego-700.webp" srcset="assets/sites/aconchego-700.webp 700w, assets/sites/aconchego.webp 1400w" sizes="(max-width: 760px) 100vw, 520px" width="700" height="450" alt="Site do Aconchego Festas e Eventos no computador e no celular" loading="lazy" decoding="async">
-            </a>
-            <div class="site-body">
-              <h4>Aconchego Festas e Eventos</h4>
-              <p>Espaço para festas em Trindade-GO. O cliente vê a estrutura e as fotos, escolhe a data no calendário e reserva pelo próprio site.</p>
-              <ul class="site-tags"><li>Reserva online</li><li>Calendário de datas</li><li>Painel da dona</li></ul>
-              <a class="btn btn-primary" href="https://aconchegoeventos.pages.dev" target="_blank" rel="noopener noreferrer">
-                Ver site no ar<span class="sr-only"> (abre em nova aba)</span>
-                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-          <article class="site-card">
-            <a class="site-shot" href="https://ccpaschoal.github.io/vanessachavestdah/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img src="assets/sites/vanessa-700.webp" srcset="assets/sites/vanessa-700.webp 700w, assets/sites/vanessa.webp 1400w" sizes="(max-width: 760px) 100vw, 520px" width="700" height="450" alt="Site da Vanessa Chaves no computador e no celular" loading="lazy" decoding="async">
-            </a>
-            <div class="site-body">
-              <h4>Vanessa Chaves · TDAH e TEA</h4>
-              <p>Orientação parental para famílias com TDAH e TEA. Texto acolhedor, informação clara e contato direto pelo WhatsApp.</p>
-              <ul class="site-tags"><li>Página de vendas</li><li>Conteúdo acolhedor</li><li>Contato no WhatsApp</li></ul>
-              <a class="btn btn-primary" href="https://ccpaschoal.github.io/vanessachavestdah/" target="_blank" rel="noopener noreferrer">
-                Ver site no ar<span class="sr-only"> (abre em nova aba)</span>
-                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-          <article class="site-card">
-            <a class="site-shot" href="https://ccpaschoal.github.io/hamburgueria/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img src="assets/sites/chapa-700.webp" srcset="assets/sites/chapa-700.webp 700w, assets/sites/chapa.webp 1400w" sizes="(max-width: 760px) 100vw, 520px" width="700" height="450" alt="Site da hamburgueria Chapa 62 no computador e no celular" loading="lazy" decoding="async">
-            </a>
-            <div class="site-body">
-              <h4>Chapa 62 · Hamburgueria</h4>
-              <p>Modelo de site para restaurante. O cliente monta o pedido no cardápio, confere a comanda e envia pelo WhatsApp; o dono acompanha tudo num painel.</p>
-              <ul class="site-tags"><li>Cardápio online</li><li>Pedido no WhatsApp</li><li>Painel do dono</li></ul>
-              <a class="btn btn-primary" href="https://ccpaschoal.github.io/hamburgueria/" target="_blank" rel="noopener noreferrer">
-                Ver site no ar<span class="sr-only"> (abre em nova aba)</span>
-                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-          <article class="site-card">
-            <a class="site-shot" href="https://lojaaura.pages.dev/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img src="assets/sites/aura-700.webp" srcset="assets/sites/aura-700.webp 700w, assets/sites/aura.webp 1400w" sizes="(max-width: 760px) 100vw, 520px" width="700" height="450" alt="Loja AURA no computador e no celular" loading="lazy" decoding="async">
-            </a>
-            <div class="site-body">
-              <h4>AURA · Loja de fone Bluetooth</h4>
-              <p>Loja de um produto só, com a identidade da marca que eu criei. A cliente troca a cor do fone na hora, preenche a entrega com CEP automático e os pedidos chegam num painel.</p>
-              <ul class="site-tags"><li>Loja online</li><li>Identidade visual</li><li>Painel de pedidos</li></ul>
-              <a class="btn btn-primary" href="https://lojaaura.pages.dev/" target="_blank" rel="noopener noreferrer">
-                Ver site no ar<span class="sr-only"> (abre em nova aba)</span>
-                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-        </div>
-      </article>
-
-      <!-- Destaque: carrossel panorâmico (os 6 slides formam uma imagem só) -->
-      <article class="carousel carousel--panorama coverflow coverflow--tall tile screen" aria-labelledby="apresentacao-title">
-        <div class="carousel-header">
-          <div>
-            <span class="carousel-badge">Destaque · Projeto autoral</span>
-            <h3 id="apresentacao-title">Minha Apresentação</h3>
-            <p class="carousel-meta">Carrossel panorâmico · 6 slides que formam uma imagem só</p>
-          </div>
-          <div class="carousel-controls">
-            <button type="button" class="carousel-btn" data-dir="prev" aria-label="Slides anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-            <button type="button" class="carousel-btn" data-dir="next" aria-label="Próximos slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </div>
-        <p class="panorama-text">Uma imagem só, dividida em 6 slides: ela só se completa quando você arrasta. Neon, textura de filme e tipografia forte, bem diferente do que faço para clientes.</p>
-        <div class="rail">
-          <button type="button" class="slide"><img src="assets/carrosseis/0-apresentacao/1-thumb.webp" data-full="assets/carrosseis/0-apresentacao/1.webp" width="640" height="800" alt="Apresentação Camilla Paschoal: slide 1 de 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="slide"><img src="assets/carrosseis/0-apresentacao/2-thumb.webp" data-full="assets/carrosseis/0-apresentacao/2.webp" width="640" height="800" alt="Apresentação Camilla Paschoal: slide 2 de 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="slide"><img src="assets/carrosseis/0-apresentacao/3-thumb.webp" data-full="assets/carrosseis/0-apresentacao/3.webp" width="640" height="800" alt="Apresentação Camilla Paschoal: slide 3 de 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="slide"><img src="assets/carrosseis/0-apresentacao/4-thumb.webp" data-full="assets/carrosseis/0-apresentacao/4.webp" width="640" height="800" alt="Apresentação Camilla Paschoal: slide 4 de 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="slide"><img src="assets/carrosseis/0-apresentacao/5-thumb.webp" data-full="assets/carrosseis/0-apresentacao/5.webp" width="640" height="800" alt="Apresentação Camilla Paschoal: slide 5 de 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="slide"><img src="assets/carrosseis/0-apresentacao/6-thumb.webp" data-full="assets/carrosseis/0-apresentacao/6.webp" width="640" height="800" alt="Apresentação Camilla Paschoal: slide 6 de 6" loading="lazy" decoding="async"></button>
-        </div>
-
-      </article>
-
-      <!-- Minha Apresentação: versão contínua (os 6 slides lado a lado) -->
-      <article class="carousel carousel--strip tile screen" aria-labelledby="apresentacao-strip-title">
-        <div class="carousel-header">
-          <div>
-            <span class="carousel-badge">Destaque · Versão contínua</span>
-            <h3 id="apresentacao-strip-title">Minha Apresentação: versão contínua</h3>
-            <p class="carousel-meta">Os 6 slides lado a lado formam uma imagem só</p>
-          </div>
-        </div>
-        <p class="panorama-text panorama-text--strip">Uma imagem só, dividida em 6 slides: ela só se completa quando você arrasta. Neon, textura de filme e tipografia forte, bem diferente do que faço para clientes.</p>
-        
-        <div class="panorama-stage">
-          <div class="rail rail--panorama">
-          <button type="button" class="slide"><img src="assets/carrosseis/0-apresentacao/1-thumb.webp" data-full="assets/carrosseis/0-apresentacao/1.webp" width="640" height="800" alt="Minha Apresentação, versão contínua: parte 1 de 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="slide"><img src="assets/carrosseis/0-apresentacao/2-thumb.webp" data-full="assets/carrosseis/0-apresentacao/2.webp" width="640" height="800" alt="Minha Apresentação, versão contínua: parte 2 de 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="slide"><img src="assets/carrosseis/0-apresentacao/3-thumb.webp" data-full="assets/carrosseis/0-apresentacao/3.webp" width="640" height="800" alt="Minha Apresentação, versão contínua: parte 3 de 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="slide"><img src="assets/carrosseis/0-apresentacao/4-thumb.webp" data-full="assets/carrosseis/0-apresentacao/4.webp" width="640" height="800" alt="Minha Apresentação, versão contínua: parte 4 de 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="slide"><img src="assets/carrosseis/0-apresentacao/5-thumb.webp" data-full="assets/carrosseis/0-apresentacao/5.webp" width="640" height="800" alt="Minha Apresentação, versão contínua: parte 5 de 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="slide"><img src="assets/carrosseis/0-apresentacao/6-thumb.webp" data-full="assets/carrosseis/0-apresentacao/6.webp" width="640" height="800" alt="Minha Apresentação, versão contínua: parte 6 de 6" loading="lazy" decoding="async"></button>
-          </div>
-        </div>
-        <p class="panorama-swipe" aria-hidden="true">Arrasta pro lado <span>&gt;&gt;&gt;</span></p>
-      </article>
-
-      <!-- Carrosséis: todos juntos num baralho; clicar abre um por vez -->
-      <article class="carousel-deck tile screen" aria-labelledby="deck-title">
-        <div class="carousel-header deck-header">
-          <div>
-            <span class="carousel-badge">Carrosséis para Instagram</span>
-            <h3 id="deck-title">Meus carrosséis</h3>
-            <p class="carousel-meta deck-meta">Passe o mouse no baralho e clique em um carrossel para abrir</p>
-          </div>
-        </div>
-        <div class="deck-viewer">
-          <article class="carousel coverflow coverflow--tall deck-item">
-            <div class="carousel-header">
-              <div>
-                <h3>AURA · Lançamento do fone</h3>
-                <p class="carousel-meta">Identidade visual e lançamento de produto · 4 slides</p>
-              </div>
-              <div class="carousel-controls">
-                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Slides anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <button type="button" class="carousel-btn" data-dir="next" aria-label="Próximos slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-              </div>
-            </div>
-            <div class="rail">
-              <button type="button" class="slide"><img src="assets/carrosseis/5-aura/capa-thumb.webp" data-full="assets/carrosseis/5-aura/capa.webp" width="640" height="800" alt="AURA: capa com o logo dourado e os fones branco e preto" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/5-aura/1-thumb.webp" data-full="assets/carrosseis/5-aura/1.webp" width="640" height="800" alt="AURA: 35 horas de bateria total, carga rápida de 15 minutos para 2 horas de som" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/5-aura/2-thumb.webp" data-full="assets/carrosseis/5-aura/2.webp" width="640" height="800" alt="AURA: conexão ultraestável, Bluetooth 6.0, 4,9 g e resistente a suor e chuva" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/5-aura/contracapa-thumb.webp" data-full="assets/carrosseis/5-aura/contracapa.webp" width="640" height="800" alt="AURA: garanta o seu UGREEN HiTune S3 Air" loading="lazy" decoding="async"></button>
-            </div>
-          </article>
-          <article class="carousel coverflow deck-item">
-            <div class="carousel-header">
-              <div>
-                <h3>Neuroplasticidade</h3>
-                <p class="carousel-meta">Conteúdo educativo · 11 slides</p>
-              </div>
-              <div class="carousel-controls">
-                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Slides anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <button type="button" class="carousel-btn" data-dir="next" aria-label="Próximos slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-              </div>
-            </div>
-            <div class="rail">
-              <button type="button" class="slide"><img src="assets/carrosseis/4-neuroplasticidade/capa-thumb.webp" data-full="assets/carrosseis/4-neuroplasticidade/capa.webp" width="640" height="640" alt="Neuroplasticidade: capa" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-neuroplasticidade/1-thumb.webp" data-full="assets/carrosseis/4-neuroplasticidade/1.webp" width="640" height="640" alt="Neuroplasticidade: slide 1" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-neuroplasticidade/2-thumb.webp" data-full="assets/carrosseis/4-neuroplasticidade/2.webp" width="640" height="640" alt="Neuroplasticidade: slide 2" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-neuroplasticidade/3-thumb.webp" data-full="assets/carrosseis/4-neuroplasticidade/3.webp" width="640" height="640" alt="Neuroplasticidade: slide 3" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-neuroplasticidade/4-thumb.webp" data-full="assets/carrosseis/4-neuroplasticidade/4.webp" width="640" height="640" alt="Neuroplasticidade: slide 4" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-neuroplasticidade/5-thumb.webp" data-full="assets/carrosseis/4-neuroplasticidade/5.webp" width="640" height="640" alt="Neuroplasticidade: slide 5" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-neuroplasticidade/6-thumb.webp" data-full="assets/carrosseis/4-neuroplasticidade/6.webp" width="640" height="640" alt="Neuroplasticidade: slide 6" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-neuroplasticidade/7-thumb.webp" data-full="assets/carrosseis/4-neuroplasticidade/7.webp" width="640" height="640" alt="Neuroplasticidade: slide 7" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-neuroplasticidade/8-thumb.webp" data-full="assets/carrosseis/4-neuroplasticidade/8.webp" width="640" height="640" alt="Neuroplasticidade: slide 8" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-neuroplasticidade/contracapa-thumb.webp" data-full="assets/carrosseis/4-neuroplasticidade/contracapa.webp" width="640" height="640" alt="Neuroplasticidade: contracapa" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-neuroplasticidade/contato-thumb.webp" data-full="assets/carrosseis/4-neuroplasticidade/contato.webp" width="640" height="640" alt="Neuroplasticidade: contato" loading="lazy" decoding="async"></button>
-            </div>
-          </article>
-          <article class="carousel coverflow deck-item">
-            <div class="carousel-header">
-              <div>
-                <h3>Nem Todo Comportamento</h3>
-                <p class="carousel-meta">Série educativa · 11 slides</p>
-              </div>
-              <div class="carousel-controls">
-                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Slides anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <button type="button" class="carousel-btn" data-dir="next" aria-label="Próximos slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-              </div>
-            </div>
-            <div class="rail">
-              <button type="button" class="slide"><img src="assets/carrosseis/3-nem-todo-comportamento/capa-thumb.webp" data-full="assets/carrosseis/3-nem-todo-comportamento/capa.webp" width="640" height="640" alt="Nem Todo Comportamento: capa" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-nem-todo-comportamento/1-thumb.webp" data-full="assets/carrosseis/3-nem-todo-comportamento/1.webp" width="640" height="640" alt="Nem Todo Comportamento: slide 1" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-nem-todo-comportamento/2-thumb.webp" data-full="assets/carrosseis/3-nem-todo-comportamento/2.webp" width="640" height="640" alt="Nem Todo Comportamento: slide 2" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-nem-todo-comportamento/3-thumb.webp" data-full="assets/carrosseis/3-nem-todo-comportamento/3.webp" width="640" height="640" alt="Nem Todo Comportamento: slide 3" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-nem-todo-comportamento/4-thumb.webp" data-full="assets/carrosseis/3-nem-todo-comportamento/4.webp" width="640" height="640" alt="Nem Todo Comportamento: slide 4" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-nem-todo-comportamento/5-thumb.webp" data-full="assets/carrosseis/3-nem-todo-comportamento/5.webp" width="640" height="640" alt="Nem Todo Comportamento: slide 5" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-nem-todo-comportamento/6-thumb.webp" data-full="assets/carrosseis/3-nem-todo-comportamento/6.webp" width="640" height="640" alt="Nem Todo Comportamento: slide 6" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-nem-todo-comportamento/7-thumb.webp" data-full="assets/carrosseis/3-nem-todo-comportamento/7.webp" width="640" height="640" alt="Nem Todo Comportamento: slide 7" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-nem-todo-comportamento/8-thumb.webp" data-full="assets/carrosseis/3-nem-todo-comportamento/8.webp" width="640" height="640" alt="Nem Todo Comportamento: slide 8" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-nem-todo-comportamento/contato-thumb.webp" data-full="assets/carrosseis/3-nem-todo-comportamento/contato.webp" width="640" height="640" alt="Nem Todo Comportamento: contato" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-nem-todo-comportamento/contracapa-thumb.webp" data-full="assets/carrosseis/3-nem-todo-comportamento/contracapa.webp" width="640" height="640" alt="Nem Todo Comportamento: contracapa" loading="lazy" decoding="async"></button>
-            </div>
-          </article>
-
-          <article class="carousel coverflow deck-item">
-            <div class="carousel-header">
-              <div>
-                <h3>Quem é Vanessa Chaves</h3>
-                <p class="carousel-meta"><strong>Cliente:</strong> Vanessa Chaves · Apresentação profissional · 12 slides</p>
-              </div>
-              <div class="carousel-controls">
-                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Slides anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <button type="button" class="carousel-btn" data-dir="next" aria-label="Próximos slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-              </div>
-            </div>
-            <div class="rail">
-              <button type="button" class="slide"><img src="assets/carrosseis/1-quem-e-vanessa-chaves/capa-thumb.webp" data-full="assets/carrosseis/1-quem-e-vanessa-chaves/capa.webp" width="640" height="640" alt="Quem é Vanessa Chaves: capa" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-quem-e-vanessa-chaves/1-thumb.webp" data-full="assets/carrosseis/1-quem-e-vanessa-chaves/1.webp" width="640" height="640" alt="Quem é Vanessa Chaves: slide 1" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-quem-e-vanessa-chaves/2-thumb.webp" data-full="assets/carrosseis/1-quem-e-vanessa-chaves/2.webp" width="640" height="640" alt="Quem é Vanessa Chaves: slide 2" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-quem-e-vanessa-chaves/3-thumb.webp" data-full="assets/carrosseis/1-quem-e-vanessa-chaves/3.webp" width="640" height="640" alt="Quem é Vanessa Chaves: slide 3" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-quem-e-vanessa-chaves/4-thumb.webp" data-full="assets/carrosseis/1-quem-e-vanessa-chaves/4.webp" width="640" height="640" alt="Quem é Vanessa Chaves: slide 4" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-quem-e-vanessa-chaves/5-thumb.webp" data-full="assets/carrosseis/1-quem-e-vanessa-chaves/5.webp" width="640" height="640" alt="Quem é Vanessa Chaves: slide 5" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-quem-e-vanessa-chaves/6-thumb.webp" data-full="assets/carrosseis/1-quem-e-vanessa-chaves/6.webp" width="640" height="640" alt="Quem é Vanessa Chaves: slide 6" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-quem-e-vanessa-chaves/7-thumb.webp" data-full="assets/carrosseis/1-quem-e-vanessa-chaves/7.webp" width="640" height="640" alt="Quem é Vanessa Chaves: slide 7" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-quem-e-vanessa-chaves/8-thumb.webp" data-full="assets/carrosseis/1-quem-e-vanessa-chaves/8.webp" width="640" height="640" alt="Quem é Vanessa Chaves: slide 8" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-quem-e-vanessa-chaves/9-thumb.webp" data-full="assets/carrosseis/1-quem-e-vanessa-chaves/9.webp" width="640" height="640" alt="Quem é Vanessa Chaves: slide 9" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-quem-e-vanessa-chaves/contato-thumb.webp" data-full="assets/carrosseis/1-quem-e-vanessa-chaves/contato.webp" width="640" height="640" alt="Quem é Vanessa Chaves: contato" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-quem-e-vanessa-chaves/contracapa-thumb.webp" data-full="assets/carrosseis/1-quem-e-vanessa-chaves/contracapa.webp" width="640" height="640" alt="Quem é Vanessa Chaves: contracapa" loading="lazy" decoding="async"></button>
-            </div>
-          </article>
-
-          <article class="carousel coverflow deck-item">
-            <div class="carousel-header">
-              <div>
-                <h3>Calma em Casa</h3>
-                <p class="carousel-meta">Guia de bem-estar · 11 slides</p>
-              </div>
-              <div class="carousel-controls">
-                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Slides anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <button type="button" class="carousel-btn" data-dir="next" aria-label="Próximos slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-              </div>
-            </div>
-            <div class="rail">
-              <button type="button" class="slide"><img src="assets/carrosseis/2-calma-em-casa/capa-thumb.webp" data-full="assets/carrosseis/2-calma-em-casa/capa.webp" width="640" height="640" alt="Calma em Casa: capa" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-calma-em-casa/1-thumb.webp" data-full="assets/carrosseis/2-calma-em-casa/1.webp" width="640" height="640" alt="Calma em Casa: slide 1" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-calma-em-casa/2-thumb.webp" data-full="assets/carrosseis/2-calma-em-casa/2.webp" width="640" height="640" alt="Calma em Casa: slide 2" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-calma-em-casa/3-thumb.webp" data-full="assets/carrosseis/2-calma-em-casa/3.webp" width="640" height="640" alt="Calma em Casa: slide 3" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-calma-em-casa/4-thumb.webp" data-full="assets/carrosseis/2-calma-em-casa/4.webp" width="640" height="640" alt="Calma em Casa: slide 4" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-calma-em-casa/5-thumb.webp" data-full="assets/carrosseis/2-calma-em-casa/5.webp" width="640" height="640" alt="Calma em Casa: slide 5" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-calma-em-casa/6-thumb.webp" data-full="assets/carrosseis/2-calma-em-casa/6.webp" width="640" height="640" alt="Calma em Casa: slide 6" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-calma-em-casa/7-thumb.webp" data-full="assets/carrosseis/2-calma-em-casa/7.webp" width="640" height="640" alt="Calma em Casa: slide 7" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-calma-em-casa/8-thumb.webp" data-full="assets/carrosseis/2-calma-em-casa/8.webp" width="640" height="640" alt="Calma em Casa: slide 8" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-calma-em-casa/contato-thumb.webp" data-full="assets/carrosseis/2-calma-em-casa/contato.webp" width="640" height="640" alt="Calma em Casa: contato" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-calma-em-casa/contracapa-thumb.webp" data-full="assets/carrosseis/2-calma-em-casa/contracapa.webp" width="640" height="640" alt="Calma em Casa: contracapa" loading="lazy" decoding="async"></button>
-            </div>
-          </article>
-
-          <article class="carousel coverflow deck-item">
-            <div class="carousel-header">
-              <div>
-                <h3>Não Gritar</h3>
-                <p class="carousel-meta">Orientação comportamental · 12 slides</p>
-              </div>
-              <div class="carousel-controls">
-                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Slides anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <button type="button" class="carousel-btn" data-dir="next" aria-label="Próximos slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-              </div>
-            </div>
-            <div class="rail">
-              <button type="button" class="slide"><img src="assets/carrosseis/2-nao-gritar/capa-thumb.webp" data-full="assets/carrosseis/2-nao-gritar/capa.webp" width="640" height="640" alt="Não Gritar: capa" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-nao-gritar/1-thumb.webp" data-full="assets/carrosseis/2-nao-gritar/1.webp" width="640" height="640" alt="Não Gritar: slide 1" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-nao-gritar/2-thumb.webp" data-full="assets/carrosseis/2-nao-gritar/2.webp" width="640" height="640" alt="Não Gritar: slide 2" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-nao-gritar/3-thumb.webp" data-full="assets/carrosseis/2-nao-gritar/3.webp" width="640" height="640" alt="Não Gritar: slide 3" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-nao-gritar/4-thumb.webp" data-full="assets/carrosseis/2-nao-gritar/4.webp" width="640" height="640" alt="Não Gritar: slide 4" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-nao-gritar/5-thumb.webp" data-full="assets/carrosseis/2-nao-gritar/5.webp" width="640" height="640" alt="Não Gritar: slide 5" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-nao-gritar/6-thumb.webp" data-full="assets/carrosseis/2-nao-gritar/6.webp" width="640" height="640" alt="Não Gritar: slide 6" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-nao-gritar/7-thumb.webp" data-full="assets/carrosseis/2-nao-gritar/7.webp" width="640" height="640" alt="Não Gritar: slide 7" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-nao-gritar/8-thumb.webp" data-full="assets/carrosseis/2-nao-gritar/8.webp" width="640" height="640" alt="Não Gritar: slide 8" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-nao-gritar/9-thumb.webp" data-full="assets/carrosseis/2-nao-gritar/9.webp" width="640" height="640" alt="Não Gritar: slide 9" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-nao-gritar/contato-thumb.webp" data-full="assets/carrosseis/2-nao-gritar/contato.webp" width="640" height="640" alt="Não Gritar: contato" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-nao-gritar/contracapa-thumb.webp" data-full="assets/carrosseis/2-nao-gritar/contracapa.webp" width="640" height="640" alt="Não Gritar: contracapa" loading="lazy" decoding="async"></button>
-            </div>
-          </article>
-
-          <article class="carousel coverflow deck-item">
-            <div class="carousel-header">
-              <div>
-                <h3>Autismo e Comunicação</h3>
-                <p class="carousel-meta">Conteúdo educativo · 12 slides</p>
-              </div>
-              <div class="carousel-controls">
-                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Slides anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <button type="button" class="carousel-btn" data-dir="next" aria-label="Próximos slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-              </div>
-            </div>
-            <div class="rail">
-              <button type="button" class="slide"><img src="assets/carrosseis/3-autismo-e-comunicacao/capa-thumb.webp" data-full="assets/carrosseis/3-autismo-e-comunicacao/capa.webp" width="640" height="640" alt="Autismo e Comunicação: capa" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-autismo-e-comunicacao/1-thumb.webp" data-full="assets/carrosseis/3-autismo-e-comunicacao/1.webp" width="640" height="640" alt="Autismo e Comunicação: slide 1" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-autismo-e-comunicacao/2-thumb.webp" data-full="assets/carrosseis/3-autismo-e-comunicacao/2.webp" width="640" height="640" alt="Autismo e Comunicação: slide 2" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-autismo-e-comunicacao/3-thumb.webp" data-full="assets/carrosseis/3-autismo-e-comunicacao/3.webp" width="640" height="640" alt="Autismo e Comunicação: slide 3" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-autismo-e-comunicacao/4-thumb.webp" data-full="assets/carrosseis/3-autismo-e-comunicacao/4.webp" width="640" height="640" alt="Autismo e Comunicação: slide 4" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-autismo-e-comunicacao/5-thumb.webp" data-full="assets/carrosseis/3-autismo-e-comunicacao/5.webp" width="640" height="640" alt="Autismo e Comunicação: slide 5" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-autismo-e-comunicacao/6-thumb.webp" data-full="assets/carrosseis/3-autismo-e-comunicacao/6.webp" width="640" height="640" alt="Autismo e Comunicação: slide 6" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-autismo-e-comunicacao/7-thumb.webp" data-full="assets/carrosseis/3-autismo-e-comunicacao/7.webp" width="640" height="640" alt="Autismo e Comunicação: slide 7" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-autismo-e-comunicacao/8-thumb.webp" data-full="assets/carrosseis/3-autismo-e-comunicacao/8.webp" width="640" height="640" alt="Autismo e Comunicação: slide 8" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-autismo-e-comunicacao/9-thumb.webp" data-full="assets/carrosseis/3-autismo-e-comunicacao/9.webp" width="640" height="640" alt="Autismo e Comunicação: slide 9" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-autismo-e-comunicacao/contato-thumb.webp" data-full="assets/carrosseis/3-autismo-e-comunicacao/contato.webp" width="640" height="640" alt="Autismo e Comunicação: contato" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/3-autismo-e-comunicacao/contracapa-thumb.webp" data-full="assets/carrosseis/3-autismo-e-comunicacao/contracapa.webp" width="640" height="640" alt="Autismo e Comunicação: contracapa" loading="lazy" decoding="async"></button>
-            </div>
-          </article>
-
-          <article class="carousel coverflow deck-item">
-            <div class="carousel-header">
-              <div>
-                <h3>Ser mãe atípica é…</h3>
-                <p class="carousel-meta"><strong>Cliente:</strong> Vanessa Chaves · Orientação parental TDAH | TEA · 9 slides</p>
-              </div>
-              <div class="carousel-controls">
-                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Slides anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <button type="button" class="carousel-btn" data-dir="next" aria-label="Próximos slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-              </div>
-            </div>
-            <div class="rail">
-              <button type="button" class="slide"><img src="assets/carrosseis/1-maior-dificuldade/capa-thumb.webp" data-full="assets/carrosseis/1-maior-dificuldade/capa.webp" width="640" height="640" alt="Ser mãe atípica é: capa" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-maior-dificuldade/1-thumb.webp" data-full="assets/carrosseis/1-maior-dificuldade/1.webp" width="640" height="640" alt="Ser mãe atípica é: slide 1" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-maior-dificuldade/2-thumb.webp" data-full="assets/carrosseis/1-maior-dificuldade/2.webp" width="640" height="640" alt="Ser mãe atípica é: slide 2" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-maior-dificuldade/3-thumb.webp" data-full="assets/carrosseis/1-maior-dificuldade/3.webp" width="640" height="640" alt="Ser mãe atípica é: slide 3" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-maior-dificuldade/4-thumb.webp" data-full="assets/carrosseis/1-maior-dificuldade/4.webp" width="640" height="640" alt="Ser mãe atípica é: slide 4" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-maior-dificuldade/5-thumb.webp" data-full="assets/carrosseis/1-maior-dificuldade/5.webp" width="640" height="640" alt="Ser mãe atípica é: slide 5" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-maior-dificuldade/6-thumb.webp" data-full="assets/carrosseis/1-maior-dificuldade/6.webp" width="640" height="640" alt="Ser mãe atípica é: slide 6" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-maior-dificuldade/contato-thumb.webp" data-full="assets/carrosseis/1-maior-dificuldade/contato.webp" width="640" height="640" alt="Ser mãe atípica é: contato" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/1-maior-dificuldade/contracapa-thumb.webp" data-full="assets/carrosseis/1-maior-dificuldade/contracapa.webp" width="640" height="640" alt="Ser mãe atípica é: contracapa" loading="lazy" decoding="async"></button>
-            </div>
-          </article>
-
-          <article class="carousel coverflow deck-item">
-            <div class="carousel-header">
-              <div>
-                <h3>E quem cuida da mãe?</h3>
-                <p class="carousel-meta"><strong>Cliente:</strong> Vanessa Chaves · Orientação parental TDAH | TEA · 11 slides</p>
-              </div>
-              <div class="carousel-controls">
-                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Slides anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <button type="button" class="carousel-btn" data-dir="next" aria-label="Próximos slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-              </div>
-            </div>
-            <div class="rail">
-              <button type="button" class="slide"><img src="assets/carrosseis/4-e-quem-cuida-da-mae/capa-thumb.webp" data-full="assets/carrosseis/4-e-quem-cuida-da-mae/capa.webp" width="640" height="640" alt="E quem cuida da mãe: capa" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-e-quem-cuida-da-mae/1-thumb.webp" data-full="assets/carrosseis/4-e-quem-cuida-da-mae/1.webp" width="640" height="640" alt="E quem cuida da mãe: slide 1" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-e-quem-cuida-da-mae/2-thumb.webp" data-full="assets/carrosseis/4-e-quem-cuida-da-mae/2.webp" width="640" height="640" alt="E quem cuida da mãe: slide 2" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-e-quem-cuida-da-mae/3-thumb.webp" data-full="assets/carrosseis/4-e-quem-cuida-da-mae/3.webp" width="640" height="640" alt="E quem cuida da mãe: slide 3" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-e-quem-cuida-da-mae/4-thumb.webp" data-full="assets/carrosseis/4-e-quem-cuida-da-mae/4.webp" width="640" height="640" alt="E quem cuida da mãe: slide 4" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-e-quem-cuida-da-mae/5-thumb.webp" data-full="assets/carrosseis/4-e-quem-cuida-da-mae/5.webp" width="640" height="640" alt="E quem cuida da mãe: slide 5" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-e-quem-cuida-da-mae/6-thumb.webp" data-full="assets/carrosseis/4-e-quem-cuida-da-mae/6.webp" width="640" height="640" alt="E quem cuida da mãe: slide 6" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-e-quem-cuida-da-mae/7-thumb.webp" data-full="assets/carrosseis/4-e-quem-cuida-da-mae/7.webp" width="640" height="640" alt="E quem cuida da mãe: slide 7" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-e-quem-cuida-da-mae/8-thumb.webp" data-full="assets/carrosseis/4-e-quem-cuida-da-mae/8.webp" width="640" height="640" alt="E quem cuida da mãe: slide 8" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-e-quem-cuida-da-mae/contato-thumb.webp" data-full="assets/carrosseis/4-e-quem-cuida-da-mae/contato.webp" width="640" height="640" alt="E quem cuida da mãe: contato" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/4-e-quem-cuida-da-mae/contracapa-thumb.webp" data-full="assets/carrosseis/4-e-quem-cuida-da-mae/contracapa.webp" width="640" height="640" alt="E quem cuida da mãe: contracapa" loading="lazy" decoding="async"></button>
-            </div>
-          </article>
-
-          <article class="carousel coverflow deck-item">
-            <div class="carousel-header">
-              <div>
-                <h3>Conhecendo Nosso Espaço</h3>
-                <p class="carousel-meta">Apresentação de espaço · 6 slides</p>
-              </div>
-              <div class="carousel-controls">
-                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Slides anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <button type="button" class="carousel-btn" data-dir="next" aria-label="Próximos slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-              </div>
-            </div>
-            <div class="rail">
-              <button type="button" class="slide"><img src="assets/carrosseis/2-conhecendo-nosso-espaco/capa-thumb.webp" data-full="assets/carrosseis/2-conhecendo-nosso-espaco/capa.webp" width="640" height="640" alt="Conhecendo Nosso Espaço: capa" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-conhecendo-nosso-espaco/prancheta-1-thumb.webp" data-full="assets/carrosseis/2-conhecendo-nosso-espaco/prancheta-1.webp" width="640" height="640" alt="Conhecendo Nosso Espaço: slide 1" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-conhecendo-nosso-espaco/prancheta-2-thumb.webp" data-full="assets/carrosseis/2-conhecendo-nosso-espaco/prancheta-2.webp" width="640" height="640" alt="Conhecendo Nosso Espaço: slide 2" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-conhecendo-nosso-espaco/prancheta-3-thumb.webp" data-full="assets/carrosseis/2-conhecendo-nosso-espaco/prancheta-3.webp" width="640" height="640" alt="Conhecendo Nosso Espaço: slide 3" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-conhecendo-nosso-espaco/prancheta-4-thumb.webp" data-full="assets/carrosseis/2-conhecendo-nosso-espaco/prancheta-4.webp" width="640" height="640" alt="Conhecendo Nosso Espaço: slide 4" loading="lazy" decoding="async"></button>
-              <button type="button" class="slide"><img src="assets/carrosseis/2-conhecendo-nosso-espaco/contracapa-thumb.webp" data-full="assets/carrosseis/2-conhecendo-nosso-espaco/contracapa.webp" width="640" height="640" alt="Conhecendo Nosso Espaço: contracapa" loading="lazy" decoding="async"></button>
-            </div>
-          </article>
-        </div>
-      </article>
-    </section>
-
-    <!-- Serviços -->
-    <section class="section screen tile" id="servicos" aria-labelledby="servicos-title">
-      <div class="section-header">
-        <span class="sticker sticker--amarelo" style="--r:-5deg;" aria-hidden="true">sem enrolação ✌️</span>
-        <h2 class="section-title" id="servicos-title">Como posso ajudar sua marca?</h2>
-        <p class="section-subtitle">Do planejamento à arte final: sua comunicação organizada, bonita e com a sua cara.</p>
-      </div>
-
-      <div class="services-grid cf-group" data-cf-word="Serviços">
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">📱</div>
-          <h3>Posts para redes sociais</h3>
-          <p>Artes para divulgar produtos, serviços e novidades. Daquelas que fazem o dedo parar.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">📚</div>
-          <h3>Carrosséis criativos</h3>
-          <p>Sequências que organizam a informação e deixam o público curioso pelo próximo slide.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">✨</div>
-          <h3>Stories</h3>
-          <p>Novidades, divulgação e muita interação com seus seguidores.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">🎨</div>
-          <h3>Identidade visual para redes</h3>
-          <p>Cores, fontes e elementos que deixam seu perfil reconhecível de longe.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">🚀</div>
-          <h3>Materiais promocionais</h3>
-          <p>Artes para lançamentos, datas especiais, eventos e promoções.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">📦</div>
-          <h3>Pacotes de conteúdo</h3>
-          <p>Combos de peças para o seu perfil nunca ficar abandonado.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Diferenciais -->
-    <section class="section screen tile" id="diferenciais" aria-labelledby="diferenciais-title">
-      <div class="section-header">
-        <span class="sticker sticker--rosa" style="--r:7deg;" aria-hidden="true">detalhista assumida 🤓</span>
-        <h2 class="section-title" id="diferenciais-title">Mais do que criar artes</h2>
-        <p class="section-subtitle">Quero que sua ideia ganhe vida (e muitos likes).</p>
-      </div>
-
-      <div class="story">
-        <div class="story-steps cf-group">
-          <div class="story-step is-active" data-step="0">
-            <article class="feature">
-              <span class="feature-icon" aria-hidden="true">01</span>
-              <div>
-                <h3>Criatividade com propósito</h3>
-                <p>Cada peça tem uma mensagem. Nada de só encher o feed.</p>
-              </div>
-            </article>
-          </div>
-          <div class="story-step" data-step="1">
-            <article class="feature">
-              <span class="feature-icon" aria-hidden="true">02</span>
-              <div>
-                <h3>Atenção à identidade da marca</h3>
-                <p>Cada negócio tem personalidade. Meu trabalho é deixar ela aparecer.</p>
-              </div>
-            </article>
-          </div>
-          <div class="story-step" data-step="2">
-            <article class="feature">
-              <span class="feature-icon" aria-hidden="true">03</span>
-              <div>
-                <h3>Comunicação clara</h3>
-                <p>Informação organizada e fácil de ler, para a mensagem chegar inteira.</p>
-              </div>
-            </article>
-          </div>
-          <div class="story-step" data-step="3">
-            <article class="feature">
-              <span class="feature-icon" aria-hidden="true">04</span>
-              <div>
-                <h3>Cuidado com os detalhes</h3>
-                <p>Tipografia, cores e composição pensadas com lupa. 🔍</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="story-visual" aria-hidden="true">
-          <div class="phone story-phone">
-            <div class="phone-screen">
-              <div class="phone-header">
-                <img src="assets/avatar-real.jpg" alt="" width="28" height="28" loading="lazy">
-                <span>camillapaschoal</span>
-              </div>
-              <div class="phone-media">
-                <img class="is-active" data-step="0" src="assets/carrosseis/3-autismo-e-comunicacao/capa-thumb.webp" alt="" loading="lazy">
-                <img data-step="1" src="assets/carrosseis/1-quem-e-vanessa-chaves/capa-thumb.webp" alt="" loading="lazy">
-                <img data-step="2" src="assets/carrosseis/2-calma-em-casa/2-thumb.webp" alt="" loading="lazy">
-                <img data-step="3" src="assets/carrosseis/2-nao-gritar/capa-thumb.webp" alt="" loading="lazy">
-              </div>
-              <div class="phone-actions">
-                <span class="phone-like is-liked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
-                <svg class="phone-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-              </div>
-              <p class="phone-caption"><strong>camillapaschoal</strong> Cada detalhe pensado com carinho ✨</p>
-              <div class="phone-skeleton"><span></span><span></span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Planos & Preços -->
-    <section class="section screen tile" id="planos" aria-labelledby="planos-title">
-      <div class="section-header">
-        <span class="sticker sticker--amarelo" style="--r:6deg;" aria-hidden="true">preço justo & direto 🏷️</span>
-        <h2 class="section-title" id="planos-title">Tabela de Planos & Preços</h2>
-        <p class="section-subtitle">Valores transparentes, combos completos limitados a R$ 600 e condição padrão de 50% de entrada no Pix e 50% na aprovação.</p>
-      </div>
-
-      <div class="pricing-grid">
-
-        <!-- Card 1: 3 Vídeos (Amarelo) -->
-        <article class="pricing-card pricing-card--featured">
-          <span class="pricing-tag">🔥 R$ 40 cada corte</span>
-          <h3 class="pricing-title">🎬 Pacote 3 Vídeos Dinâmicos</h3>
-          <p class="pricing-desc">Edição dinâmica para Reels e TikTok com cortes de respiro, legendas animadas sincronizadas e capas inclusas.</p>
-          <div class="pricing-box">
-            <div class="pricing-amount">
-              <span class="currency">R$</span>
-              <span class="val">120</span>
-              <span class="unit">/ 3 vídeos</span>
-            </div>
-            <div class="pricing-split">
-              <div>
-                <span class="split-lbl">Sinal Pix (50%)</span>
-                <span class="split-val">R$ 60,00</span>
-              </div>
-              <div>
-                <span class="split-lbl">Aprovação (50%)</span>
-                <span class="split-val">R$ 60,00</span>
-              </div>
-            </div>
-          </div>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span> 3 edições dinâmicas de até 60s</li>
-            <li><span class="check">✓</span> Cortes de erros, pausas e silêncio</li>
-            <li><span class="check">✓</span> Legendas sincronizadas e animadas</li>
-            <li><span class="check">✓</span> Capa estática para feed inclusa</li>
-            <li><span class="check">✓</span> 1 revisão diária inclusa</li>
-          </ul>
-          <a href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20contratar%20o%20Pacote%20de%203%20V%C3%ADdeos%20(R$%20120)." target="_blank" rel="noopener noreferrer" class="btn btn-primary pricing-btn">Contratar via WhatsApp</a>
-        </article>
-
-        <!-- Card 2: 6 Vídeos (Vermelho) -->
-        <article class="pricing-card">
-          <span class="pricing-tag">⚡ R$ 30 cada corte</span>
-          <h3 class="pricing-title">🎬 Pacote 6 Vídeos Dinâmicos</h3>
-          <p class="pricing-desc">Frequência ideal para manter o perfil ativo com vídeos curtos e acelerar engajamento.</p>
-          <div class="pricing-box">
-            <div class="pricing-amount">
-              <span class="currency">R$</span>
-              <span class="val">180</span>
-              <span class="unit">/ 6 vídeos</span>
-            </div>
-            <div class="pricing-split">
-              <div>
-                <span class="split-lbl">Sinal Pix (50%)</span>
-                <span class="split-val">R$ 90,00</span>
-              </div>
-              <div>
-                <span class="split-lbl">Aprovação (50%)</span>
-                <span class="split-val">R$ 90,00</span>
-              </div>
-            </div>
-          </div>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span> 6 edições dinâmicas de até 60s</li>
-            <li><span class="check">✓</span> Ritmo acelerado para alta retenção</li>
-            <li><span class="check">✓</span> Legendas dinâmicas sincronizadas</li>
-            <li><span class="check">✓</span> 6 capas para Reels inclusas</li>
-            <li><span class="check">✓</span> 1 revisão diária inclusa</li>
-          </ul>
-          <a href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20contratar%20o%20Pacote%20de%206%20V%C3%ADdeos%20(R$%20180)." target="_blank" rel="noopener noreferrer" class="btn btn-primary pricing-btn">Contratar via WhatsApp</a>
-        </article>
-
-        <!-- Card 3: 10 Vídeos (Azul) -->
-        <article class="pricing-card pricing-card--sky">
-          <span class="pricing-tag">🚀 R$ 25 cada corte</span>
-          <h3 class="pricing-title">🎬 Pacote 10 Vídeos Dinâmicos</h3>
-          <p class="pricing-desc">Escala completa de conteúdo em vídeo para o mês com o menor custo por unidade.</p>
-          <div class="pricing-box">
-            <div class="pricing-amount">
-              <span class="currency">R$</span>
-              <span class="val">250</span>
-              <span class="unit">/ 10 vídeos</span>
-            </div>
-            <div class="pricing-split">
-              <div>
-                <span class="split-lbl">Sinal Pix (50%)</span>
-                <span class="split-val">R$ 125,00</span>
-              </div>
-              <div>
-                <span class="split-lbl">Aprovação (50%)</span>
-                <span class="split-val">R$ 125,00</span>
-              </div>
-            </div>
-          </div>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span> 10 edições dinâmicas de até 60s</li>
-            <li><span class="check">✓</span> Apenas R$ 25,00 por corte!</li>
-            <li><span class="check">✓</span> Legendas dinâmicas sincronizadas</li>
-            <li><span class="check">✓</span> 10 capas para Reels inclusas</li>
-            <li><span class="check">✓</span> Economia máxima em volume</li>
-          </ul>
-          <a href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20contratar%20o%20Pacote%20de%2010%20V%C3%ADdeos%20(R$%20250)." target="_blank" rel="noopener noreferrer" class="btn btn-primary pricing-btn">Contratar via WhatsApp</a>
-        </article>
-
-        <!-- Card 4: 10 Carrosséis Padrão (Amarelo) -->
-        <article class="pricing-card pricing-card--featured">
-          <span class="pricing-tag">🎁 Brinde Sorteado</span>
-          <h3 class="pricing-title">📱 10 Carrosséis Padrão</h3>
-          <p class="pricing-desc">10 carrosséis 1080x1080 com até 10 slides cada + Sorteio de brinde em vídeo enviado no WhatsApp.</p>
-          <div class="pricing-box">
-            <div class="pricing-amount">
-              <span class="currency">R$</span>
-              <span class="val">250</span>
-              <span class="unit">/ 10 posts</span>
-            </div>
-            <div class="pricing-split">
-              <div>
-                <span class="split-lbl">Sinal Pix (50%)</span>
-                <span class="split-val">R$ 125,00</span>
-              </div>
-              <div>
-                <span class="split-lbl">Aprovação (50%)</span>
-                <span class="split-val">R$ 125,00</span>
-              </div>
-            </div>
-          </div>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span> 10 carrosséis quadrados (até 10 slides)</li>
-            <li><span class="check">✓</span> Design estratégico com retenção</li>
-            <li><span class="check">✓</span> <strong>Brinde Sorteado na Roleta:</strong> Cartão Interativo, +1 Carrossel Bônus ou 1 Vídeo</li>
-            <li><span class="check">✓</span> 1 revisão unificada por dia</li>
-          </ul>
-          <a href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20contratar%20o%20Pacote%20de%2010%20Carross%C3%A9is%20Padr%C3%A3o%20(R$%20250)." target="_blank" rel="noopener noreferrer" class="btn btn-primary pricing-btn">Contratar via WhatsApp</a>
-        </article>
-
-        <!-- Card 5: 10 Carrosséis Panorâmicos (Vermelho) -->
-        <article class="pricing-card">
-          <span class="pricing-tag">🔥 1080x1350 Contínuo</span>
-          <h3 class="pricing-title">🔥 10 Carrosséis Panorâmicos</h3>
-          <p class="pricing-desc">10 carrosséis contínuos 1080x1350 (4/6/8 lâminas sem quebras) + Sorteio de brinde em vídeo.</p>
-          <div class="pricing-box">
-            <div class="pricing-amount">
-              <span class="currency">R$</span>
-              <span class="val">300</span>
-              <span class="unit">/ 10 posts</span>
-            </div>
-            <div class="pricing-split">
-              <div>
-                <span class="split-lbl">Sinal Pix (50%)</span>
-                <span class="split-val">R$ 150,00</span>
-              </div>
-              <div>
-                <span class="split-lbl">Aprovação (50%)</span>
-                <span class="split-val">R$ 150,00</span>
-              </div>
-            </div>
-          </div>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span> 10 carrosséis panorâmicos contínuos</li>
-            <li><span class="check">✓</span> Ocupa 100% da tela do feed (1080x1350)</li>
-            <li><span class="check">✓</span> <strong>Brinde Sorteado na Roleta:</strong> Cartão Interativo, +1 Carrossel Bônus ou 1 Vídeo</li>
-            <li><span class="check">✓</span> Máximo impacto visual</li>
-          </ul>
-          <a href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20contratar%20o%20Pacote%20de%2010%20Carross%C3%A9is%20Panor%C3%A2micos%20(R$%20300)." target="_blank" rel="noopener noreferrer" class="btn btn-primary pricing-btn">Contratar via WhatsApp</a>
-        </article>
-
-        <!-- Card 6: Mini Site Avulso (Azul) -->
-        <article class="pricing-card pricing-card--sky">
-          <span class="pricing-tag">🌐 Presença Web</span>
-          <h3 class="pricing-title">🌐 Mini Site Portfólio (Avulso)</h3>
-          <p class="pricing-desc">Landing page one-page de alta velocidade e design sob medida, com botão flutuante para o WhatsApp.</p>
-          <div class="pricing-box">
-            <div class="pricing-amount">
-              <span class="currency">R$</span>
-              <span class="val">250</span>
-              <span class="unit">a R$ 300</span>
-            </div>
-            <div class="pricing-split">
-              <div>
-                <span class="split-lbl">Sinal Pix (50%)</span>
-                <span class="split-val">R$ 125 a R$ 150</span>
-              </div>
-              <div>
-                <span class="split-lbl">Aprovação (50%)</span>
-                <span class="split-val">R$ 125 a R$ 150</span>
-              </div>
-            </div>
-          </div>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span> Apresentação e catálogo de serviços</li>
-            <li><span class="check">✓</span> 100% responsivo para smartphone</li>
-            <li><span class="check">✓</span> Botão flutuante direto para o WhatsApp</li>
-            <li><span class="check">✓</span> Versão completa c/ planos e idioma: R$ 300</li>
-          </ul>
-          <a href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20desenvolver%20um%20Mini%20Site%20Portf%C3%B3lio." target="_blank" rel="noopener noreferrer" class="btn btn-primary pricing-btn">Contratar Mini Site</a>
-        </article>
-
-        <!-- Card 7: Combo Base (Amarelo) -->
-        <article class="pricing-card pricing-card--featured">
-          <span class="pricing-tag">⭐ Mais Vendido</span>
-          <h3 class="pricing-title">⭐ Combo Base: Feed + Site</h3>
-          <p class="pricing-desc">Feed profissional estruturado e landing page one-page pronta para converter no WhatsApp.</p>
-          <div class="pricing-box">
-            <div class="pricing-amount">
-              <span class="currency">R$</span>
-              <span class="val">400</span>
-              <span class="unit">/ combo</span>
-            </div>
-            <div class="pricing-split">
-              <div>
-                <span class="split-lbl">Sinal Pix (50%)</span>
-                <span class="split-val">R$ 200,00</span>
-              </div>
-              <div>
-                <span class="split-lbl">Aprovação (50%)</span>
-                <span class="split-val">R$ 200,00</span>
-              </div>
-            </div>
-          </div>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span> <strong>10 Carrosséis Padrão</strong> para o feed</li>
-            <li><span class="check">✓</span> <strong>Mini Site One-Page</strong> (Bio, Serviços e WhatsApp)</li>
-            <li><span class="check">✓</span> <strong>Brinde Incluso:</strong> Cartão de Contato Virtual</li>
-            <li><span class="check">✓</span> Economia de R$ 150 vs avulso</li>
-          </ul>
-          <a href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20fechar%20o%20Combo%20Base%20(Carross%C3%A9is%20%2B%20Mini%20Site%20-%20R$%20400)." target="_blank" rel="noopener noreferrer" class="btn btn-primary pricing-btn">Garantir Combo Base</a>
-        </article>
-
-        <!-- Card 8: Combo Base Panorâmico (Vermelho) -->
-        <article class="pricing-card">
-          <span class="pricing-tag">🔥 Upgrade Panorâmico</span>
-          <h3 class="pricing-title">🔥 Combo Panorâmico + Site</h3>
-          <p class="pricing-desc">10 Carrosséis Panorâmicos de alto impacto somados ao Mini Site e Cartão Interativo.</p>
-          <div class="pricing-box">
-            <div class="pricing-amount">
-              <span class="currency">R$</span>
-              <span class="val">450</span>
-              <span class="unit">/ combo</span>
-            </div>
-            <div class="pricing-split">
-              <div>
-                <span class="split-lbl">Sinal Pix (50%)</span>
-                <span class="split-val">R$ 225,00</span>
-              </div>
-              <div>
-                <span class="split-lbl">Aprovação (50%)</span>
-                <span class="split-val">R$ 225,00</span>
-              </div>
-            </div>
-          </div>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span> <strong>10 Carrosséis Panorâmicos</strong> 1080x1350</li>
-            <li><span class="check">✓</span> <strong>Mini Site One-Page</strong> moderno e rápido</li>
-            <li><span class="check">✓</span> <strong>Brinde Incluso:</strong> Cartão Virtual Interativo</li>
-            <li><span class="check">✓</span> Economia de R$ 150 vs avulso</li>
-          </ul>
-          <a href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Quero%20o%20Combo%20Panor%C3%A2mico%20%2B%20Site%20(R$%20450)." target="_blank" rel="noopener noreferrer" class="btn btn-primary pricing-btn">Garantir Combo Panorâmico</a>
-        </article>
-
-        <!-- Card 9: Combo Tudo Incluso Panorâmico - TETO R$ 600 (Azul) -->
-        <article class="pricing-card pricing-card--sky">
-          <span class="pricing-tag">👑 TETO MÁXIMO R$ 600</span>
-          <h3 class="pricing-title">👑 Combo Tudo Incluso Panorâmico</h3>
-          <p class="pricing-desc">A experiência máxima: 10 panorâmicos, mini site completo com planos e versão em outro idioma.</p>
-          <div class="pricing-box">
-            <div class="pricing-amount">
-              <span class="currency">R$</span>
-              <span class="val">600</span>
-              <span class="unit">/ completo</span>
-            </div>
-            <div class="pricing-split">
-              <div>
-                <span class="split-lbl">Sinal Pix (50%)</span>
-                <span class="split-val">R$ 300,00</span>
-              </div>
-              <div>
-                <span class="split-lbl">Aprovação (50%)</span>
-                <span class="split-val">R$ 300,00</span>
-              </div>
-            </div>
-          </div>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span> <strong>10 Carrosséis Panorâmicos</strong> 1080x1350</li>
-            <li><span class="check">✓</span> <strong>Mini Site Completo</strong> com seção de planos</li>
-            <li><span class="check">✓</span> <strong>Versão em Outro Idioma</strong> (Inglês/Espanhol)</li>
-            <li><span class="check">✓</span> <strong>Cartão Virtual Interativo</strong> incluso</li>
-            <li><span class="check">✓</span> Teto cravado em R$ 600,00</li>
-          </ul>
-          <a href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Quero%20o%20Combo%20Tudo%20Incluso%20Panor%C3%A2mico%20(TETO%20R$%20600)." target="_blank" rel="noopener noreferrer" class="btn btn-primary pricing-btn">Garantir Combo Completo</a>
-        </article>
-
-      </div>
-
-      <!-- Banner de Regras e Sorteio de Brinde -->
-      <div class="pricing-banner">
-        <h3>🎁 Como funciona o Brinde Sorteado na Roleta?</h3>
-        <p>Ao fechar qualquer pacote com <strong>10 carrosséis</strong> (R$ 250 ou R$ 300), <strong>eu mesma realizo o sorteio ao vivo na tela em uma roleta digital, gravo o vídeo da tela e envio para você no WhatsApp!</strong> Você pode ganhar: um Cartão de Contato Interativo, +1 Carrossel Bônus ou 1 Vídeo Dinâmico.</p>
-        <p style="margin-top: 10px; font-size: 0.82rem; color: var(--text-muted);">
-          📌 <strong>Políticas gerais:</strong> Pagamento padrão de 50% de entrada via Pix e 50% na aprovação. O cliente tem direito a 1 solicitação de revisão por dia (enviada em lista única). A designer possui autonomia técnica e estética contínua para refinamentos de qualidade.
-        </p>
-      </div>
-
-      <!-- Link para o Catálogo Completo -->
-      <div style="text-align: center; margin-top: 24px;">
-        <a href="catalogo.html" class="btn btn-primary" style="padding: 14px 26px; font-size: 0.95rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
-          📖 Ver Catálogo Completo com Simulador de Orçamento →
-        </a>
-      </div>
-    </section>
-
-    <!-- Contato -->
-    <section class="section contact tile screen" id="contato" aria-labelledby="contato-title">
-      <span class="sticker sticker--azul" style="--r:-8deg;" aria-hidden="true">respondo rapidinho ⚡</span>
-      <h2 id="contato-title">Tem uma ideia? Vamos conversar!</h2>
-      <p>Tem um negócio, trabalha por conta própria ou cria conteúdo? Bora deixar sua comunicação mais interessante!</p>
-      <p>Me conta sua ideia. Prometo não responder só com "kkkk".</p>
-      <p class="contact-cta">Vamos tirar esse projeto do papel?</p>
-
-      <div class="contact-links" aria-label="Canais de contato direto">
-        <!-- WhatsApp -->
-        <a href="https://wa.me/5521982566564" target="_blank" rel="noopener noreferrer" class="social-expand-btn social-expand-btn--whatsapp" aria-label="WhatsApp (abre em nova aba)">
-          <svg class="social-expand-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.12c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.1 8.1 0 0 1-1.25-4.35c0-4.48 3.65-8.13 8.14-8.13 2.17 0 4.21.85 5.75 2.38a8.09 8.09 0 0 1 2.39 5.75c0 4.49-3.65 8.13-8.14 8.13zm4.46-6.09c-.25-.12-1.45-.72-1.68-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.66.31-.23.25-.88.86-.88 2.09s.9 2.43 1.03 2.6c.12.17 1.77 2.7 4.28 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.45-.59 1.66-1.17.2-.57.2-1.07.14-1.17-.06-.1-.23-.17-.47-.29z"/>
-          </svg>
-          <span class="social-expand-label">WhatsApp</span>
-        </a>
-
-        <!-- Gmail -->
-        <a href="mailto:camillacpaschoal@gmail.com" class="social-expand-btn social-expand-btn--gmail" aria-label="E-mail via Gmail">
-          <svg class="social-expand-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-            <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
-          </svg>
-          <span class="social-expand-label">Gmail</span>
-        </a>
-
-        <!-- Instagram -->
-        <a href="https://instagram.com/camillapaschoal" target="_blank" rel="noopener noreferrer" class="social-expand-btn social-expand-btn--instagram" aria-label="Instagram (abre em nova aba)">
-          <svg class="social-expand-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-          </svg>
-          <span class="social-expand-label">Instagram</span>
-        </a>
-
-        <!-- LinkedIn -->
-        <a href="https://linkedin.com/in/camillapaschoal" target="_blank" rel="noopener noreferrer" class="social-expand-btn social-expand-btn--linkedin" aria-label="LinkedIn (abre em nova aba)">
-          <svg class="social-expand-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-            <path d="M22.23 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.46C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.23 0zM7.12 20.45H3.56V9H7.1v11.45H7.12zM5.34 7.68c-1.13 0-1.85-.75-1.85-1.67 0-.95.75-1.67 1.91-1.67s1.85.72 1.85 1.67c0 .92-.72 1.67-1.85 1.67zm15.22 12.77h-3.54V14.7c0-1.45-.52-2.43-1.82-2.43-.99 0-1.57.66-1.83 1.3-.1.25-.12.59-.12.94v5.95H9.66V9h3.4v1.57c.44-.68 1.23-1.65 3-1.65 2.2 0 3.86 1.4 3.86 4.41v7.14h-.02z"/>
-          </svg>
-          <span class="social-expand-label">LinkedIn</span>
-        </a>
-
-        <!-- GitHub -->
-        <a href="https://github.com/ccpaschoal" target="_blank" rel="noopener noreferrer" class="social-expand-btn social-expand-btn--github" aria-label="GitHub (abre em nova aba)">
-          <svg class="social-expand-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-            <path d="M12 .297C5.373.297 0 5.67 0 12.297c0 5.305 3.438 9.8 8.205 11.4.6.111.82-.261.82-.577 0-.287-.011-1.25-.017-2.28-3.338.724-4.042-1.608-4.042-1.608-.546-1.386-1.333-1.756-1.333-1.756-1.091-.745.083-.73.083-.73 1.207.085 1.839 1.237 1.839 1.237 1.071 1.836 2.809 1.303 3.492.996.108-.775.419-1.303.761-1.603-2.665-.303-5.466-1.334-5.466-5.93 0-1.313.469-2.387 1.236-3.228-.125-.303-.535-1.53.117-3.175 0 0 1.008-.323 3.302 1.23a11.563 11.563 0 0 1 3.002-.404c1.022.004 2.052.139 3.002.404 2.294-1.553 3.302-1.23 3.302-1.23.652 1.645.243 2.872.118 3.175.77.841 1.236 1.915 1.236 3.228 0 4.607-2.805 5.624-5.474 5.92.431.372.815 1.102.815 2.224 0 1.604-.014 2.896-.014 3.287 0 .316.22.694.825.577C20.563 22.097 24 17.602 24 12.297 24 5.67 18.627.297 12 .297z"/>
-          </svg>
-          <span class="social-expand-label">GitHub</span>
-        </a>
-      </div>
-      <nav class="profile-links" aria-label="Meus perfis">
-        <p class="profile-links-title">Me encontre também em</p>
-        <ul>
-          <li><a href="https://www.behance.net/camillapaschoal" target="_blank" rel="noopener noreferrer">Behance<span class="sr-only"> (abre em nova aba)</span></a></li>
-          <li><a href="https://www.workana.com/freelancer/298c88b4fab161fe4b23f2a28681de87" target="_blank" rel="noopener noreferrer">Workana<span class="sr-only"> (abre em nova aba)</span></a></li>
-          <li><a href="https://www.fiverr.com/camillapaschoal" target="_blank" rel="noopener noreferrer">Fiverr<span class="sr-only"> (abre em nova aba)</span></a></li>
-          <li><a href="https://www.99freelas.com.br/user/ccpaschoal" target="_blank" rel="noopener noreferrer">99Freelas<span class="sr-only"> (abre em nova aba)</span></a></li>
+          <p class="cabecalho__apoio">Do roteiro à arte final. Você recebe os arquivos prontos para publicar.</p>
+        </header>
+        <ul class="servicos">
+          <li class="servico">
+            <span class="servico__num" aria-hidden="true">01</span>
+            <h3>Carrosséis</h3>
+            <p>Sequências que explicam um assunto slide a slide, no formato padrão ou panorâmico.</p>
+          </li>
+          <li class="servico">
+            <span class="servico__num" aria-hidden="true">02</span>
+            <h3>Vídeos para Reels e TikTok</h3>
+            <p>Cortes, legendas animadas e capa para o feed.</p>
+          </li>
+          <li class="servico">
+            <span class="servico__num" aria-hidden="true">03</span>
+            <h3>Posts e stories</h3>
+            <p>Artes avulsas para divulgar produtos, serviços e novidades.</p>
+          </li>
+          <li class="servico">
+            <span class="servico__num" aria-hidden="true">04</span>
+            <h3>Identidade visual para redes</h3>
+            <p>Cores, fontes e modelos que deixam o perfil reconhecível.</p>
+          </li>
+          <li class="servico">
+            <span class="servico__num" aria-hidden="true">05</span>
+            <h3>Campanhas e lançamentos</h3>
+            <p>Peças para lançamentos, datas especiais, eventos e promoções.</p>
+          </li>
+          <li class="servico">
+            <span class="servico__num" aria-hidden="true">06</span>
+            <h3>Sites de uma página</h3>
+            <p>Páginas rápidas, pensadas para o celular e com botão direto para o WhatsApp.</p>
+          </li>
         </ul>
-      </nav>
-      <footer class="contact-footer">© <span id="year">2026</span> Camilla Paschoal · Content Designer, AI-assisted</footer>
+      </div>
     </section>
 
+    <!-- 6. Planos -->
+    <section class="secao" id="planos" aria-labelledby="titulo-planos">
+      <header class="cabecalho">
+        <div>
+          <p class="rotulo rotulo--destaque"><span class="rotulo__passo" aria-hidden="true">05/06</span>Planos</p>
+          <h2 id="titulo-planos" class="titulo">Planos e preços</h2>
+        </div>
+        <p class="cabecalho__apoio">Pagamento em duas partes: 50% de entrada pelo Pix e 50% quando você aprovar a entrega. Nenhum combo passa de R$ 600.</p>
+      </header>
+      <div class="planos">
+          <table class="planos__tabela">
+            <caption>Vídeos para Reels e TikTok</caption>
+            <thead class="visualmente-oculto"><tr><th scope="col">Plano</th><th scope="col">O que inclui</th><th scope="col">Preço</th><th scope="col">Contratar</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">3 vídeos dinâmicos</th>
+                <td class="planos__desc">Até 60 s cada, com cortes, legendas animadas e uma capa por vídeo.</td>
+                <td class="planos__preco">R$ 120</td>
+                <td><a class="link" href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20contratar%20o%20Pacote%20de%203%20V%C3%ADdeos%20(R$%20120)." target="_blank" rel="noopener noreferrer">Contratar<span class="visualmente-oculto"> 3 vídeos dinâmicos pelo WhatsApp (abre em nova aba)</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">6 vídeos dinâmicos</th>
+                <td class="planos__desc">Até 60 s cada, com cortes, legendas animadas e uma capa por vídeo.</td>
+                <td class="planos__preco">R$ 180</td>
+                <td><a class="link" href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20contratar%20o%20Pacote%20de%206%20V%C3%ADdeos%20(R$%20180)." target="_blank" rel="noopener noreferrer">Contratar<span class="visualmente-oculto"> 6 vídeos dinâmicos pelo WhatsApp (abre em nova aba)</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">10 vídeos dinâmicos</th>
+                <td class="planos__desc">O mês inteiro de vídeos, com cortes, legendas animadas e uma capa por vídeo. Sai a R$ 25 cada.</td>
+                <td class="planos__preco">R$ 250</td>
+                <td><a class="link" href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20contratar%20o%20Pacote%20de%2010%20V%C3%ADdeos%20(R$%20250)." target="_blank" rel="noopener noreferrer">Contratar<span class="visualmente-oculto"> 10 vídeos dinâmicos pelo WhatsApp (abre em nova aba)</span></a></td>
+              </tr>
+            </tbody>
+          </table>
+          <table class="planos__tabela">
+            <caption>Carrosséis</caption>
+            <thead class="visualmente-oculto"><tr><th scope="col">Plano</th><th scope="col">O que inclui</th><th scope="col">Preço</th><th scope="col">Contratar</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">10 carrosséis padrão</th>
+                <td class="planos__desc">Quadrado (1080 × 1080), até 10 slides cada. Inclui um brinde sorteado.</td>
+                <td class="planos__preco">R$ 250</td>
+                <td><a class="link" href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20contratar%20o%20Pacote%20de%2010%20Carross%C3%A9is%20Padr%C3%A3o%20(R$%20250)." target="_blank" rel="noopener noreferrer">Contratar<span class="visualmente-oculto"> 10 carrosséis padrão pelo WhatsApp (abre em nova aba)</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">10 carrosséis panorâmicos</th>
+                <td class="planos__desc">Vertical (1080 × 1350) com a arte contínua entre os slides, de 4 a 8 slides. Inclui um brinde sorteado.</td>
+                <td class="planos__preco">R$ 300</td>
+                <td><a class="link" href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20contratar%20o%20Pacote%20de%2010%20Carross%C3%A9is%20Panor%C3%A2micos%20(R$%20300)." target="_blank" rel="noopener noreferrer">Contratar<span class="visualmente-oculto"> 10 carrosséis panorâmicos pelo WhatsApp (abre em nova aba)</span></a></td>
+              </tr>
+            </tbody>
+          </table>
+          <table class="planos__tabela">
+            <caption>Sites e combos</caption>
+            <thead class="visualmente-oculto"><tr><th scope="col">Plano</th><th scope="col">O que inclui</th><th scope="col">Preço</th><th scope="col">Contratar</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Mini site</th>
+                <td class="planos__desc">Uma página que funciona no celular e no computador, com botão para o WhatsApp. Com seção de planos e versão em outro idioma: R$ 300.</td>
+                <td class="planos__preco">R$ 250</td>
+                <td><a class="link" href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20desenvolver%20um%20Mini%20Site%20Portf%C3%B3lio." target="_blank" rel="noopener noreferrer">Contratar<span class="visualmente-oculto"> Mini site pelo WhatsApp (abre em nova aba)</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">Combo base</th>
+                <td class="planos__desc">10 carrosséis padrão, mini site e cartão de contato digital.</td>
+                <td class="planos__preco">R$ 400</td>
+                <td><a class="link" href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Gostaria%20de%20fechar%20o%20Combo%20Base%20(Carross%C3%A9is%20%2B%20Mini%20Site%20-%20R$%20400)." target="_blank" rel="noopener noreferrer">Contratar<span class="visualmente-oculto"> Combo base pelo WhatsApp (abre em nova aba)</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">Combo panorâmico</th>
+                <td class="planos__desc">10 carrosséis panorâmicos, mini site e cartão de contato interativo.</td>
+                <td class="planos__preco">R$ 450</td>
+                <td><a class="link" href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Quero%20o%20Combo%20Panor%C3%A2mico%20%2B%20Site%20(R$%20450)." target="_blank" rel="noopener noreferrer">Contratar<span class="visualmente-oculto"> Combo panorâmico pelo WhatsApp (abre em nova aba)</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">Combo completo</th>
+                <td class="planos__desc">10 carrosséis panorâmicos, site com seção de planos e versão em inglês ou espanhol, e cartão de contato interativo.</td>
+                <td class="planos__preco">R$ 600</td>
+                <td><a class="link" href="https://wa.me/5521982566564?text=Ol%C3%A1%20Camilla!%20Quero%20o%20Combo%20Tudo%20Incluso%20Panor%C3%A2mico%20(TETO%20R$%20600)." target="_blank" rel="noopener noreferrer">Contratar<span class="visualmente-oculto"> Combo completo pelo WhatsApp (abre em nova aba)</span></a></td>
+              </tr>
+            </tbody>
+          </table>
+      </div>
+      <div class="planos__notas">
+        <p><strong>Brinde.</strong> Nos pacotes de 10 carrosséis, sorteio um brinde numa roleta digital e envio a gravação pelo WhatsApp. Pode sair um cartão de contato interativo, um carrossel extra ou um vídeo.</p>
+        <p><strong>Revisões.</strong> Você pode pedir uma rodada de ajustes por dia. Junte todos os pedidos numa lista só.</p>
+        <a class="link" href="catalogo.html">Montar meu orçamento no catálogo</a>
+      </div>
+    </section>
+
+    <!-- 7. Contato -->
+    <section class="tela tela--contato" id="contato" aria-labelledby="titulo-contato">
+      <div class="tela__conteudo contato">
+        <p class="rotulo rotulo--destaque"><span class="rotulo__passo" aria-hidden="true">06/06</span>Contato</p>
+        <h2 id="titulo-contato" class="display">Conte sobre o seu projeto</h2>
+        <p class="contato__apoio">Mande uma mensagem com o que você precisa. Eu respondo em até um dia com uma proposta e o prazo de entrega.</p>
+        <a class="botao" href="https://wa.me/5521982566564" target="_blank" rel="noopener noreferrer">Enviar mensagem no WhatsApp<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+        <ul class="contato__links" aria-label="Redes">
+          <li><a class="link" href="mailto:camillacpaschoal@gmail.com">camillacpaschoal@gmail.com</a></li>
+          <li><a class="link" href="https://instagram.com/camillapaschoal" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a class="link" href="https://linkedin.com/in/camillapaschoal" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="link" href="https://www.behance.net/camillapaschoal" target="_blank" rel="noopener noreferrer">Behance</a></li>
+          <li><a class="link" href="https://github.com/ccpaschoal" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+        <ul class="contato__links contato__links--apoio" aria-label="Plataformas">
+          <li><a href="https://www.workana.com/freelancer/298c88b4fab161fe4b23f2a28681de87" target="_blank" rel="noopener noreferrer">Workana</a></li>
+          <li><a href="https://www.fiverr.com/camillapaschoal" target="_blank" rel="noopener noreferrer">Fiverr</a></li>
+          <li><a href="https://www.99freelas.com.br/user/ccpaschoal" target="_blank" rel="noopener noreferrer">99Freelas</a></li>
+        </ul>
+        <footer class="rodape">© 2026 Camilla Paschoal · Content designer</footer>
+      </div>
+      <!-- Aparece embaixo do cubo quando ele termina resolvido -->
+      <p class="rotulo rotulo--destaque contato__fecho">Conteúdo no lugar certo</p>
+    </section>
   </main>
 
+  <!-- Celular: atalho fixo para o WhatsApp. Some na tela inicial e no contato, onde o botão principal já aparece -->
+  <a class="botao whats-fixo" href="https://wa.me/5521982566564" target="_blank" rel="noopener noreferrer">Orçamento no WhatsApp<span class="visualmente-oculto"> (abre em nova aba)</span></a>
 
-  <a href="https://wa.me/5521982566564" target="_blank" rel="noopener noreferrer" class="floating-cta" aria-label="Enviar mensagem no WhatsApp (abre em nova aba)">
-    <img src="assets/mensagem.png" alt="" width="28" height="28" loading="lazy" decoding="async">
-    <span class="floating-cta-label" aria-hidden="true">Enviar mensagem</span>
-  </a>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização da imagem" aria-hidden="true">
-    <button type="button" class="lightbox-btn lightbox-close" aria-label="Fechar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    </button>
-    <button type="button" class="lightbox-btn lightbox-prev" aria-label="Imagem anterior">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-    </button>
-    <figure class="lightbox-figure">
-      <img class="lightbox-img" src="data:," alt="">
-      <figcaption class="lightbox-caption" aria-live="polite"></figcaption>
-    </figure>
-    <button type="button" class="lightbox-btn lightbox-next" aria-label="Próxima imagem">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-    </button>
-  </div>
-
+  <!-- Janela que mostra o carrossel completo -->
+  <dialog class="visor" aria-labelledby="visor-titulo">
+    <div class="visor__topo">
+      <h2 id="visor-titulo" class="visor__titulo"></h2>
+      <button class="visor__fechar link" type="button">Fechar</button>
+    </div>
+    <img class="visor__img" src="data:," alt="">
+    <div class="visor__controles">
+      <button class="visor__nav link" type="button" data-dir="-1">Anterior</button>
+      <span class="visor__contador" aria-live="polite"></span>
+      <button class="visor__nav link" type="button" data-dir="1">Próximo</button>
+    </div>
+  </dialog>
+  <!-- Estudos de caso (textos com base nas respostas da Camilla; Chapa 62 é projeto de estudo) -->
+  <dialog class="visor caso" id="caso-vanessa" aria-labelledby="caso-vanessa-titulo">
+    <div class="visor__topo">
+      <div>
+        <p class="rotulo rotulo--destaque">Estudo de caso</p>
+        <h2 id="caso-vanessa-titulo" class="visor__titulo">Vanessa Chaves · TDAH e TEA</h2>
+        <p class="caso__sub">Identidade visual, site e carrosséis para Instagram</p>
+      </div>
+      <button class="visor__fechar link" type="button">Fechar</button>
+    </div>
+    <dl class="caso__partes">
+      <div><dt>Problema</dt><dd>A Vanessa precisava de uma identidade visual e de um primeiro contato online acolhedor, que fizesse a triagem inicial antes da conversa com as famílias.</dd></div>
+      <div><dt>O que eu fiz</dt><dd>Criei a identidade visual e um site de uma página que apresenta a Vanessa e o atendimento e leva a família direto para o WhatsApp. Para o Instagram, fiz a série de carrosséis educativos sobre TDAH e TEA.</dd></div>
+      <div><dt>Resultado</dt><dd>O site virou o primeiro contato: apresenta o trabalho com acolhimento e faz a triagem antes do WhatsApp. Site e Instagram passaram a ter a mesma identidade.</dd></div>
+    </dl>
+    <a class="link" href="https://ccpaschoal.github.io/vanessachavestdah/" target="_blank" rel="noopener noreferrer">Ver o site<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+  </dialog>
+  <dialog class="visor caso" id="caso-aconchego" aria-labelledby="caso-aconchego-titulo">
+    <div class="visor__topo">
+      <div>
+        <p class="rotulo rotulo--destaque">Estudo de caso</p>
+        <h2 id="caso-aconchego-titulo" class="visor__titulo">Aconchego Festas e Eventos</h2>
+        <p class="caso__sub">Site com calendário e reservas</p>
+      </div>
+      <button class="visor__fechar link" type="button">Fechar</button>
+    </div>
+    <dl class="caso__partes">
+      <div><dt>Problema</dt><dd>Não havia um lugar que mostrasse o ambiente, o calendário, as datas livres e os valores. Tudo precisava ser perguntado no WhatsApp.</dd></div>
+      <div><dt>O que eu fiz</dt><dd>Um site que mostra o salão, o calendário com as datas livres e os valores, e recebe o pedido de reserva.</dd></div>
+      <div><dt>Resultado</dt><dd>As perguntas de sempre, sobre o espaço, as datas livres e os valores, agora têm resposta no site antes da primeira mensagem.</dd></div>
+    </dl>
+    <a class="link" href="https://aconchegoeventos.pages.dev" target="_blank" rel="noopener noreferrer">Ver o site<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+  </dialog>
+  <dialog class="visor caso" id="caso-chapa" aria-labelledby="caso-chapa-titulo">
+    <div class="visor__topo">
+      <div>
+        <p class="rotulo rotulo--destaque">Estudo de caso</p>
+        <h2 id="caso-chapa-titulo" class="visor__titulo">Chapa 62 · Hamburgueria</h2>
+        <p class="caso__sub">Projeto de estudo · cardápio online com pedido pelo WhatsApp</p>
+      </div>
+      <button class="visor__fechar link" type="button">Fechar</button>
+    </div>
+    <dl class="caso__partes">
+      <div><dt>Problema</dt><dd>Lanchonetes de bairro recebem pedidos pelo WhatsApp em várias mensagens, e é fácil faltar um item ou o endereço.</dd></div>
+      <div><dt>O que eu fiz</dt><dd>Um cardápio online em que o cliente escolhe os itens e o pedido chega pronto, numa mensagem só, no WhatsApp da lanchonete.</dd></div>
+      <div><dt>Proposta</dt><dd>Organizar os pedidos sem mudar de canal: o cliente continua no WhatsApp, mas a mensagem já chega completa.</dd></div>
+    </dl>
+    <a class="link" href="https://ccpaschoal.github.io/hamburgueria/" target="_blank" rel="noopener noreferrer">Ver o site<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+  </dialog>
 </body>
 </html>

@@ -92,22 +92,61 @@ function iniciarEmpilhamento() {
     // Mesma condição do CSS: só em telas grandes
     '(min-width: 901px) and (min-height: 700px)': () => {
       const secoes = [...document.querySelectorAll('main > section')];
+      // Seção comprida (carrosséis, planos): fica presa pelo pé, quando o fim dela chega embaixo da tela,
+      // e a seção seguinte sobe por cima dela igual às outras
+      const compridas = secoes.filter((secao) => secao.classList.contains('secao'));
+      const prender = () => compridas.forEach((secao) => {
+        secao.style.setProperty('--secao-topo', `${Math.min(0, window.innerHeight - secao.offsetHeight)}px`);
+      });
+      prender();
+      // Só recalcula o ponto onde ela prende (não mexe nas medidas do GSAP, que são feitas do topo da página)
+      const vigia = new ResizeObserver(prender);
+      compridas.forEach((secao) => vigia.observe(secao));
+      window.addEventListener('resize', prender);
+
+      // Links do menu: com as seções presas, o navegador não acha a posição certa ao voltar para cima.
+      // Aqui a posição é contada pela altura de tudo que vem antes da seção no HTML.
+      const posicaoNatural = (alvo) => {
+        let y = alvo.parentElement.getBoundingClientRect().top + window.scrollY;
+        for (let el = alvo.parentElement.firstElementChild; el && el !== alvo; el = el.nextElementSibling) {
+          if (getComputedStyle(el).position !== 'fixed') y += el.offsetHeight; // o cubo fixo não ocupa espaço
+        }
+        return y;
+      };
+      const irPara = (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        const alvo = link && document.querySelector(link.getAttribute('href'));
+        if (!alvo || alvo.parentElement?.tagName !== 'MAIN') return;
+        e.preventDefault();
+        window.scrollTo({ top: alvo.id === 'inicio' ? 0 : posicaoNatural(alvo), behavior: 'smooth' });
+        history.pushState(null, '', link.getAttribute('href'));
+      };
+      document.addEventListener('click', irPara);
       secoes.forEach((secao, i) => {
         const anterior = secoes[i - 1];
-        if (!anterior || !anterior.classList.contains('tela')) return; // só telas presas precisam do fade
-        const alvo = anterior.querySelector('.tela__conteudo');
+        if (!anterior) return;
+        // Tela presa: some o conteúdo dela. Seção comprida (carrosséis, planos): some o que sobrou dela na tela
+        const presa = anterior.classList.contains('tela');
+        const alvo = presa ? anterior.querySelector('.tela__conteudo') : [...anterior.children];
         gsap.fromTo(alvo, { opacity: 1, scale: 1 }, {
           opacity: 0,
-          scale: 0.96,
+          scale: presa ? 0.96 : 1,
           ease: 'none',
           scrollTrigger: {
             trigger: secao,
-            start: 'top 40%', // só quando a seção nova já cobriu mais da metade da tela
-            end: 'top top',   // até ela cobrir a tela toda
+            start: 'top 80%', // o texto da seção anterior some cedo...
+            end: 'top 45%',   // ...antes de o texto da seção nova começar a surgir
             scrub: true,         // o fade acompanha a rolagem, nos dois sentidos
           },
         });
       });
+      // Ao sair do modo de telas presas (janela pequena), desfaz tudo isso
+      return () => {
+        document.removeEventListener('click', irPara);
+        window.removeEventListener('resize', prender);
+        vigia.disconnect();
+        compridas.forEach((secao) => secao.style.removeProperty('--secao-topo'));
+      };
     },
   });
 }
@@ -212,13 +251,17 @@ function iniciarCubo() {
     frame: ate, ease: 'none', immediateRender: false, onUpdate: desenhar,
     scrollTrigger: { ...scrollTrigger, scrub: 0.4 }, // scrub: segue a rolagem, com leve suavização
   });
-  const grande = window.matchMedia('(min-width: 901px) and (min-height: 700px)').matches;
+  // O cubo fica fixo no fundo sempre que a tela é larga (mesmo baixa), então gira por seção
+  const grande = window.matchMedia('(min-width: 901px)').matches;
   if (grande) {
     // No computador: o cubo se monta enquanto a tela inicial está presa (quadros 0 a 54).
     // Depois, cada seção que sobe faz um giro de camada: direita, cima e frente na ida
     // (sites, carrosséis, sobre) e o caminho de volta (serviços, planos, contato).
     // Ele só se mexe na troca de seção, fica parado durante a leitura e chega resolvido no contato.
-    anima(0, 54, { trigger: '.tempo-cubo', start: 'top bottom', end: 'bottom bottom' });
+    // Em tela baixa as seções não ficam presas: o cubo se monta enquanto a tela inicial sobe
+    const presas = window.matchMedia('(min-height: 700px)').matches;
+    anima(0, 54, presas ? { trigger: '.tempo-cubo', start: 'top bottom', end: 'bottom bottom' }
+      : { trigger: '#inicio', start: 'top top', end: 'bottom 60%' });
     const giros = [['#sites', 54, 74], ['#carrosseis', 74, 94], ['#sobre', 94, 114],
       ['#servicos', 114, 134], ['#planos', 134, 154], ['#contato', 154, TOTAL - 1]];
     giros.forEach(([secao, de, ate]) => {
@@ -311,6 +354,173 @@ function iniciarVisor() {
   visor.addEventListener('close', () => origem && origem.focus());
 }
 
+/* O texto de cada seção surge aos poucos, junto com a rolagem: rótulo, título, apoio, cartões,
+   um depois do outro (e volta a sumir se a pessoa rolar para cima). */
+const REVELAR = '.rotulo:not(.contato__fecho), .titulo:not(.letras), .display:not(.letras), .tela__conteudo > .botao, .rodape, .cabecalho__apoio, .casos, .letreiro, .capas > li, '
+  + '.sobre__texto > p, .principios > li, .servico, .planos__tabela caption, .planos__tabela tbody tr, .planos__notas > *, '
+  + '.acoes, .contato__apoio, .contato__links, .tela__conteudo > p';
+function blocosDaSecao(secao) {
+  const candidatos = [...secao.querySelectorAll(REVELAR)];
+  // Só os blocos de fora: um cartão inteiro surge junto, sem animar cada texto dentro dele
+  return candidatos.filter((el) => !candidatos.some((outro) => outro !== el && outro.contains(el)));
+}
+function iniciarRevelar() {
+  if (movimentoReduzido || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const secoes = [...document.querySelectorAll('main > section:not(#inicio)')];
+  // Cada tipo de coisa entra de um jeito: rótulo desliza da esquerda (como quem escreve), imagens crescem
+  // de leve, botões só acendem, e o resto sobe um pouco
+  const IMAGENS = '.capas > li, .letreiro';
+  const BOTOES = '.acoes, .tela__conteudo > .botao';
+  const de = (el) => {
+    if (el.matches('.rotulo')) return { opacity: 0, x: -14 };
+    if (el.matches(IMAGENS)) return { opacity: 0, scale: 0.94 };
+    if (el.matches(BOTOES)) return { opacity: 0 };
+    return { opacity: 0, y: 24 };
+  };
+  const surgir = () => ({ opacity: 1, x: 0, y: 0, scale: 1, ease: 'none' });
+  // Itens lado a lado (capas, cartões) entram da esquerda para a direita, não todos juntos
+  const coluna = (el) => {
+    let n = 0;
+    for (let irmao = el.previousElementSibling; irmao; irmao = irmao.previousElementSibling) {
+      if (Math.abs(irmao.offsetTop - el.offsetTop) < 4) n += 1; else break;
+    }
+    return Math.min(n, 5);
+  };
+  ScrollTrigger.matchMedia({
+    // Computador: a tela presa sobe e, enquanto cobre a anterior, o texto dela vai surgindo
+    '(min-width: 901px) and (min-height: 700px)': () => {
+      secoes.forEach((secao) => {
+        const blocos = blocosDaSecao(secao);
+        if (secao.classList.contains('tela')) {
+          const linha = gsap.timeline({ scrollTrigger: { trigger: secao, start: 'top 45%', end: 'top top', scrub: true } });
+          blocos.forEach((el, i) => linha.fromTo(el, de(el), { ...surgir(), duration: 1 }, i * 0.5));
+        } else {
+          blocos.forEach((el) => {
+            const atraso = coluna(el) * 4; // cada coluna começa um pouco depois
+            gsap.fromTo(el, de(el), {
+              ...surgir(), scrollTrigger: { trigger: el, start: `top ${95 - atraso}%`, end: `top ${70 - atraso}%`, scrub: true },
+            });
+          });
+        }
+      });
+    },
+    // Celular e telas baixas: cada bloco surge quando sobe pela parte de baixo da tela
+    '(max-width: 900px), (max-height: 699px)': () => {
+      secoes.forEach((secao) => blocosDaSecao(secao).forEach((el) => gsap.fromTo(el, de(el), {
+        ...surgir(), scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 72%', scrub: true },
+      })));
+    },
+  });
+}
+
+/* Algumas frases curtas aparecem como se estivessem sendo digitadas na hora:
+   "Content designer" quando a página abre e "Conteúdo no lugar certo" quando o cubo termina resolvido.
+   O texto inteiro fica guardado para leitores de tela; só a cópia visível é digitada. */
+function iniciarDigitar() {
+  if (movimentoReduzido) return;
+  const POR_LETRA = 60; // milissegundos
+  document.querySelectorAll('[data-digitar]').forEach((el) => {
+    const texto = el.textContent.trim();
+    el.textContent = '';
+    const leitor = document.createElement('span');
+    leitor.className = 'visualmente-oculto';
+    leitor.textContent = texto;
+    const tela = document.createElement('span');
+    tela.className = 'digitando';
+    tela.setAttribute('aria-hidden', 'true');
+    el.append(leitor, tela);
+    let tempo = 0;
+    const digitar = () => {
+      clearTimeout(tempo);
+      tela.classList.remove('pronto');
+      let i = 0;
+      const passo = () => {
+        tela.textContent = texto.slice(0, i);
+        if (i++ < texto.length) tempo = setTimeout(passo, POR_LETRA);
+        else tempo = setTimeout(() => tela.classList.add('pronto'), 1600); // o cursor pisca um pouco e some
+      };
+      passo();
+    };
+    const apagar = () => { clearTimeout(tempo); tela.textContent = ''; tela.classList.remove('pronto'); };
+    if (el.dataset.digitar === 'ao-abrir') {
+      setTimeout(digitar, 500);
+    } else {
+      // Digita quando o contato ganha a classe .resolvido; se a pessoa voltar, apaga e digita de novo depois
+      const secao = el.closest('section');
+      let resolvido = false;
+      const ver = () => {
+        const agora = secao.classList.contains('resolvido');
+        if (agora && !resolvido) digitar();
+        if (!agora && resolvido) apagar();
+        resolvido = agora;
+      };
+      new MutationObserver(ver).observe(secao, { attributes: true, attributeFilter: ['class'] });
+      // Sem o cubo (celular, tela baixa) a classe não aparece: aí digita quando a frase entra na tela
+      const comCubo = window.matchMedia('(min-width: 901px) and (min-height: 700px)');
+      new IntersectionObserver((entradas) => {
+        if (entradas[0].isIntersecting && !comCubo.matches && !tela.textContent) digitar();
+      }, { threshold: 1 }).observe(el);
+      ver();
+    }
+  });
+}
+
+/* Títulos que se escrevem letra por letra, como no site da Vanessa: cada letra sobe e acende
+   um pouco depois da anterior, e a palavra destacada ganha um sublinhado que se desenha no fim.
+   Surgem quando entram na tela e voltam a se esconder se a pessoa rolar para cima, para repetir na volta.
+   O texto inteiro fica guardado para leitores de tela; as letras soltas ficam escondidas deles. */
+function iniciarLetras() {
+  if (movimentoReduzido || !('IntersectionObserver' in window)) return;
+  const titulos = [...document.querySelectorAll('.letras')];
+  titulos.forEach((el) => {
+    let c = 0;
+    const leitor = document.createElement('span');
+    leitor.className = 'visualmente-oculto';
+    leitor.textContent = el.textContent.replace(/\s+/g, ' ').trim();
+    const quebrar = (no) => {
+      [...no.childNodes].forEach((n) => {
+        if (n.nodeType === Node.TEXT_NODE) {
+          const pedacos = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((parte) => {
+            if (!parte) return;
+            if (/^\s+$/.test(parte)) { pedacos.append(' '); return; }
+            const palavra = document.createElement('span');
+            palavra.className = 'letras__palavra';
+            palavra.setAttribute('aria-hidden', 'true');
+            [...parte].forEach((letra) => {
+              const s = document.createElement('span');
+              s.className = 'letras__letra';
+              s.textContent = letra;
+              s.style.setProperty('--c', c++);
+              palavra.append(s);
+            });
+            pedacos.append(palavra);
+          });
+          n.replaceWith(pedacos);
+        } else if (n.nodeType === Node.ELEMENT_NODE) {
+          n.setAttribute('aria-hidden', 'true');
+          quebrar(n);
+        }
+      });
+    };
+    quebrar(el);
+    el.prepend(leitor);
+    el.style.setProperty('--letras', c);
+    el.classList.add('letras--pronto');
+  });
+  const olho = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+    if (e.isIntersecting) e.target.classList.add('letras--visto');
+    // Só esconde de novo quando o título volta para baixo da tela (a pessoa rolou para cima)
+    else if (e.boundingClientRect.top > window.innerHeight * 0.5) e.target.classList.remove('letras--visto');
+  }), { rootMargin: '0px 0px -12% 0px' });
+  titulos.forEach((el) => olho.observe(el));
+}
+
+seguro('letras', iniciarLetras);
+seguro('digitar', iniciarDigitar);
+
+seguro('revelar', iniciarRevelar);
 seguro('menu', iniciarMenu);
 seguro('seção atual', iniciarSecaoAtual);
 seguro('arte', iniciarArte);

@@ -199,6 +199,8 @@ button { font: inherit; color: inherit; }
    position: sticky prende a seção no topo, e a seguinte (que vem depois no HTML) sobe por cima. */
 @media (min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .tela { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  /* Seção comprida: presa pelo pé (o JavaScript calcula --secao-topo = altura da janela - altura da seção) */
+  .secao { position: sticky; top: var(--secao-topo, 0px); }
   .tempo-cubo { display: block; height: 120vh; }
   /* Entre as seções, quem vem depois no HTML fica por cima. A tela inicial (com o cubo) fica embaixo de todas */
 }
@@ -471,3 +473,22 @@ button { font: inherit; color: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Frases digitadas na hora: cursor coral piscando no fim, que some depois de terminar */
+.digitando::after {
+  content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -0.12em;
+  background: var(--cor-destaque); animation: cursor 0.9s steps(1) infinite;
+}
+.digitando.pronto::after { opacity: 0; animation: none; transition: opacity 0.4s ease; }
+@keyframes cursor { 50% { opacity: 0; } }
+
+/* Títulos que se escrevem letra por letra (o JavaScript separa as letras) */
+.letras--pronto .letras__palavra { display: inline-block; white-space: nowrap; }
+.letras--pronto .letras__letra { display: inline-block; opacity: 0; transform: translateY(0.3em);
+  transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.letras--visto .letras__letra { opacity: 1; transform: none; transition-delay: calc(var(--c) * 28ms + 120ms); }
+/* A palavra destacada ganha um sublinhado na cor de destaque, que se desenha depois das letras */
+.letras .sub { display: inline-block; padding-bottom: 0.06em;
+  background: linear-gradient(var(--cor-destaque), var(--cor-destaque)) left bottom / 100% 0.06em no-repeat; }
+.letras--pronto .sub { background-size: 0% 0.06em; transition: background-size 0.3s ease; }
+.letras--visto .sub { background-size: 100% 0.06em; transition: background-size 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--letras) * 28ms + 300ms); }

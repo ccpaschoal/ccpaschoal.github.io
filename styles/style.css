@@ -24,7 +24,7 @@
 
 /* ── 1. Tokens ──────────────────────────────────────────────── */
 :root {
-  --cubo-lado: min(47vw, 78vh); /* tamanho do quadro do cubo no computador (o cubo visível ocupa o meio dele) */
+  --cubo-lado: min(80vw, 130vh); /* tamanho do quadro do cubo no computador (o cubo visível ocupa o meio dele) */
   /* Cores (coleção "Cores", modo Escuro). O site é todo preto, combinando com a arte da tela inicial */
   --cor-fundo: #0A0A0A;
   --cor-superficie: #141414;
@@ -277,11 +277,11 @@ button { font: inherit; color: inherit; }
    Na tela inicial ele aparece inteiro; nas outras seções o JavaScript baixa a opacidade
    e ele fica de leve no fundo (o "screen" só clareia o preto, então o texto continua legível). */
 @media (min-width: 901px) {
-  .cubo { position: fixed; z-index: 3; right: 1vw; bottom: 9vh; width: var(--cubo-lado); transition: opacity .2s linear; }
+  .cubo { position: fixed; z-index: 3; right: -14vw; bottom: -14vh; width: var(--cubo-lado); transition: opacity .2s linear; }
 }
 /* Com movimento reduzido nada se move: o cubo fica parado só na tela inicial */
 @media (min-width: 901px) and (prefers-reduced-motion: reduce) {
-  .cubo { position: absolute; top: calc(91vh - var(--cubo-lado)); bottom: auto; }
+  .cubo { position: absolute; top: calc(114vh - var(--cubo-lado)); bottom: auto; right: 0; }
 }
 
 /* Celular e tablet: a arte vira um bloco no topo, o texto vem embaixo e o cubo depois */
@@ -291,7 +291,7 @@ button { font: inherit; color: inherit; }
   .inicio__arte img { height: auto; }
   .inicio__texto { grid-template-columns: 1fr; }
   .inicio__texto .acoes { grid-column: 1; grid-row: auto; margin-top: var(--espaco-5); }
-  .cubo { width: min(100%, 480px); margin: var(--espaco-4) auto 0; }
+  .cubo { width: min(100%, 560px); margin: var(--espaco-2) auto 0; opacity: 0.7; }
 }
 
 /* Atalho fixo para o WhatsApp: só no celular e tablet */
@@ -457,8 +457,8 @@ button { font: inherit; color: inherit; }
 .contato__fecho { margin-top: var(--espaco-5); }
 @media (min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .contato__fecho {
-    position: absolute; z-index: 4; right: 1vw; width: var(--cubo-lado); margin: 0;
-    bottom: calc(9vh + var(--cubo-lado) * 0.14); justify-content: center;
+    position: absolute; z-index: 4; right: -14vw; width: var(--cubo-lado); margin: 0;
+    bottom: calc(-14vh + var(--cubo-lado) * 0.2); justify-content: center;
     transition: opacity 0.6s ease;
   }
   .js-cubo .tela--contato:not(.resolvido) .contato__fecho { opacity: 0; }

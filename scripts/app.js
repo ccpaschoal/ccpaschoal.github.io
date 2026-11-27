@@ -116,7 +116,8 @@ function iniciarEmpilhamento() {
    Conta só a rolagem (não depende do GSAP), então no topo tudo aparece sempre.
    Cada seção tem a sua intensidade de cubo: mais fraco onde há trabalhos para ver,
    mais forte no contato, onde ele termina montado.                              */
-const CUBO_POR_SECAO = { sites: 0.08, carrosseis: 0.05, sobre: 0.22, servicos: 0.22, planos: 0.12, contato: 0.45 };
+const CUBO_INICIO = 0.55; // tela inicial: o cubo grande e meio transparente sobre a arte
+const CUBO_POR_SECAO = { sites: 0.06, carrosseis: 0.04, sobre: 0.16, servicos: 0.16, planos: 0.09, contato: 0.35 };
 
 function iniciarArte() {
   const arte = document.querySelector('.inicio__arte');
@@ -136,7 +137,7 @@ function iniciarArte() {
     arte.style.opacity = String(1 - limitar((window.scrollY - altura * 1.2) / (altura * 0.6)));
     if (!cubo) return;
     // Enquanto cada seção sobe, o cubo passa aos poucos para a intensidade dela
-    let intensidade = 1;
+    let intensidade = CUBO_INICIO;
     secoes.forEach(([secao, alvo]) => {
       const subiu = limitar((altura - secao.getBoundingClientRect().top) / altura);
       intensidade += (alvo - intensidade) * subiu;

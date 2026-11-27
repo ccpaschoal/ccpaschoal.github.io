@@ -28,6 +28,8 @@ dist/
 build/
 *.min.js
 *.min.css
+# Bibliotecas usadas pelo site (GSAP): precisam ir para o GitHub
+!scripts/vendor/*.min.js
 
 # Logs
 *.log

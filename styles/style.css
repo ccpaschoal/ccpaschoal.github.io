@@ -492,3 +492,11 @@ button { font: inherit; color: inherit; }
   background: linear-gradient(var(--cor-destaque), var(--cor-destaque)) left bottom / 100% 0.06em no-repeat; }
 .letras--pronto .sub { background-size: 0% 0.06em; transition: background-size 0.3s ease; }
 .letras--visto .sub { background-size: 100% 0.06em; transition: background-size 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--letras) * 28ms + 300ms); }
+
+/* Foto em estilo polaroid embaixo do título "Sobre mim" (como no portfólio 3D, mas plana).
+   A inclinação usa a propriedade rotate, separada do transform que as animações de entrada usam. */
+.polaroid { width: clamp(200px, 18vw, 260px); margin-top: var(--espaco-5); padding: 12px 12px 0; background: #f6f4eb; rotate: -3deg;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 3px 8px rgba(0, 0, 0, 0.35); }
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.polaroid figcaption { padding: 12px 2px 16px; font-size: var(--texto-pequeno); font-weight: 500; color: #3a3a3a; text-align: center; letter-spacing: 0.01em; }
+@media (max-width: 900px) { .polaroid { width: 220px; margin: var(--espaco-4) 0 0 6px; } }

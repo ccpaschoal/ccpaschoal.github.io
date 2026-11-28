@@ -356,7 +356,7 @@ function iniciarVisor() {
 
 /* O texto de cada seção surge aos poucos, junto com a rolagem: rótulo, título, apoio, cartões,
    um depois do outro (e volta a sumir se a pessoa rolar para cima). */
-const REVELAR = '.rotulo:not(.contato__fecho), .titulo:not(.letras), .display:not(.letras), .tela__conteudo > .botao, .rodape, .cabecalho__apoio, .casos, .letreiro, .capas > li, '
+const REVELAR = '.polaroid, .rotulo:not(.contato__fecho), .titulo:not(.letras), .display:not(.letras), .tela__conteudo > .botao, .rodape, .cabecalho__apoio, .casos, .letreiro, .capas > li, '
   + '.sobre__texto > p, .principios > li, .servico, .planos__tabela caption, .planos__tabela tbody tr, .planos__notas > *, '
   + '.acoes, .contato__apoio, .contato__links, .tela__conteudo > p';
 function blocosDaSecao(secao) {
@@ -370,7 +370,7 @@ function iniciarRevelar() {
   const secoes = [...document.querySelectorAll('main > section:not(#inicio)')];
   // Cada tipo de coisa entra de um jeito: rótulo desliza da esquerda (como quem escreve), imagens crescem
   // de leve, botões só acendem, e o resto sobe um pouco
-  const IMAGENS = '.capas > li, .letreiro';
+  const IMAGENS = '.capas > li, .letreiro, .polaroid';
   const BOTOES = '.acoes, .tela__conteudo > .botao';
   const de = (el) => {
     if (el.matches('.rotulo')) return { opacity: 0, x: -14 };

@@ -181,7 +181,9 @@ function iniciarArte() {
       const subiu = limitar((altura - secao.getBoundingClientRect().top) / altura);
       intensidade += (alvo - intensidade) * subiu;
     });
-    cubo.style.opacity = intensidade.toFixed(3);
+    // Na tela inicial o cubo (ainda em pedaços) começa invisível e surge nos primeiros passos da rolagem
+    const surgir = limitar(window.scrollY / (altura * 0.2));
+    cubo.style.opacity = (intensidade * surgir).toFixed(3);
     // No contato, quando o cubo termina resolvido, aparece a frase embaixo dele
     if (contato) contato.classList.toggle('resolvido', contato.getBoundingClientRect().top <= altura * 0.02);
   };
@@ -260,7 +262,7 @@ function iniciarCubo() {
     // Ele só se mexe na troca de seção, fica parado durante a leitura e chega resolvido no contato.
     // Em tela baixa as seções não ficam presas: o cubo se monta enquanto a tela inicial sobe
     const presas = window.matchMedia('(min-height: 700px)').matches;
-    anima(0, 54, presas ? { trigger: '.tempo-cubo', start: 'top bottom', end: 'top 50%' }
+    anima(0, 54, presas ? { trigger: '.tempo-cubo', start: 'top bottom', end: 'bottom bottom' }
       : { trigger: '#inicio', start: 'top top', end: 'bottom 60%' });
     const giros = [['#sites', 54, 74], ['#carrosseis', 74, 94], ['#sobre', 94, 114],
       ['#servicos', 114, 134], ['#planos', 134, 154], ['#contato', 154, TOTAL - 1]];

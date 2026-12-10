@@ -311,16 +311,16 @@ button { font: inherit; color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .whats-fixo { transition: none; } }
 
-/* ── 6. Letreiro de sites ───────────────────────────────────── */
+/* ── 6. Letreiro de sites e carrosséis ───────────────────────── */
 /* O trilho tem duas cópias da lista e anda metade da largura: quando termina, recomeça sem emenda. */
 .letreiro {
   overflow: hidden;
   margin: 0 calc(var(--margem) * -1);
   mask-image: linear-gradient(90deg, transparent, #000 var(--margem), #000 calc(100% - var(--margem)), transparent);
 }
-.letreiro__trilho { display: flex; width: max-content; animation: letreiro 45s linear infinite; }
+.letreiro__trilho { display: flex; width: max-content; animation: letreiro var(--letreiro-tempo, 45s) linear infinite; }
 .letreiro__grupo { display: flex; gap: var(--espaco-6); padding-right: var(--espaco-6); }
-/* Pausa com o mouse em cima e quando algum site recebe foco pelo teclado */
+/* Pausa com o mouse em cima e quando algum item recebe foco pelo teclado */
 .letreiro:hover .letreiro__trilho,
 .letreiro:focus-within .letreiro__trilho { animation-play-state: paused; }
 
@@ -344,20 +344,23 @@ button { font: inherit; color: inherit; }
   .letreiro__grupo[aria-hidden='true'] { display: none; }
 }
 
-/* ── 7. Carrosséis: só as capas ─────────────────────────────── */
-.capas {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 40vw), 1fr));
-  gap: var(--espaco-6) var(--espaco-4);
+/* ── 7. Carrosséis: capas no letreiro ───────────────────────── */
+.letreiro--capas {
+  --letreiro-tempo: 75s;
+  --capa-altura: clamp(220px, 25vw, 280px);
 }
+.letreiro--capas .letreiro__grupo { gap: var(--espaco-5); padding-right: var(--espaco-5); }
 .capa {
-  display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer;
+  display: block; width: calc(var(--capa-altura) * 0.8); padding: 0; border: 0; background: none; text-align: left; cursor: pointer;
 }
+.capa:has(img[height='640']) { width: var(--capa-altura); }
 .capa img {
   width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
   background: var(--cor-superficie); transition: opacity 0.2s ease;
 }
+.capa img[height='640'] { aspect-ratio: 1; }
 .capa:hover img { opacity: 0.85; }
-.capa__titulo { display: block; margin-top: var(--espaco-3); font-weight: 500; line-height: 1.3; hyphens: auto; overflow-wrap: break-word; }
+.capa__titulo { display: block; margin-top: var(--espaco-3); font-weight: 500; line-height: 1.3; overflow-wrap: break-word; }
 .capa__meta { display: block; margin-top: var(--espaco-1); font-size: var(--texto-pequeno); color: var(--cor-texto-apoio); }
 
 /* Janela do carrossel completo (<dialog> nativo: Esc fecha sozinho) */

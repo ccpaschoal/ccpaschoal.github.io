@@ -34,10 +34,10 @@
 
 
   <!-- ?v= muda a cada atualização para o navegador não usar a versão antiga guardada -->
-  <link rel="stylesheet" href="styles/style.css?v=202611281932">
-  <script src="scripts/vendor/gsap.min.js?v=202611281932" defer></script>
-  <script src="scripts/vendor/ScrollTrigger.min.js?v=202611281932" defer></script>
-  <script src="scripts/app.js?v=202611281932" defer></script>
+  <link rel="stylesheet" href="styles/style.css?v=202612092120">
+  <script src="scripts/vendor/gsap.min.js?v=202612092120" defer></script>
+  <script src="scripts/vendor/ScrollTrigger.min.js?v=202612092120" defer></script>
+  <script src="scripts/app.js?v=202612092120" defer></script>
 
   <script type="application/ld+json">
   {
@@ -197,7 +197,7 @@
       </div>
     </section>
 
-    <!-- 3. Carrosséis: só a capa. A capa abre o carrossel completo -->
+    <!-- 3. Carrosséis: só a capa, num letreiro como o de sites. A capa abre o carrossel completo -->
     <section class="secao" id="carrosseis" aria-labelledby="titulo-carrosseis">
       <header class="cabecalho">
         <div>
@@ -206,7 +206,9 @@
         </div>
         <p class="cabecalho__apoio">Doze carrosséis entre conteúdo educativo, lançamento de produto e apresentação de marca. Abra a capa para ver todos os slides.</p>
       </header>
-      <ul class="capas">
+      <div class="letreiro letreiro--capas">
+        <div class="letreiro__trilho">
+          <ul class="letreiro__grupo capas">
         <li>
           <button type="button" class="capa" data-titulo="Minha apresentação" data-slides="[[&quot;assets/carrosseis/0-apresentacao/1.webp&quot;, &quot;Apresentação Camilla Paschoal: slide 1 de 6&quot;], [&quot;assets/carrosseis/0-apresentacao/2.webp&quot;, &quot;Apresentação Camilla Paschoal: slide 2 de 6&quot;], [&quot;assets/carrosseis/0-apresentacao/3.webp&quot;, &quot;Apresentação Camilla Paschoal: slide 3 de 6&quot;], [&quot;assets/carrosseis/0-apresentacao/4.webp&quot;, &quot;Apresentação Camilla Paschoal: slide 4 de 6&quot;], [&quot;assets/carrosseis/0-apresentacao/5.webp&quot;, &quot;Apresentação Camilla Paschoal: slide 5 de 6&quot;], [&quot;assets/carrosseis/0-apresentacao/6.webp&quot;, &quot;Apresentação Camilla Paschoal: slide 6 de 6&quot;]]">
             <img src="assets/carrosseis/0-apresentacao/1-thumb.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
@@ -291,7 +293,9 @@
             <span class="capa__meta">Conteúdo educativo · Vanessa Chaves · 12 slides</span>
           </button>
         </li>
-      </ul>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- 4. Sobre -->

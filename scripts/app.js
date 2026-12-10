@@ -352,8 +352,23 @@ function iniciarVisor() {
     const fora = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
     if (fora) visor.close();
   });
-  // Ao fechar, o foco volta para a capa que abriu a janela
-  visor.addEventListener('close', () => origem && origem.focus());
+  // Ao fechar, o foco volta para a capa que abriu a janela (sem rolar o letreiro para o lado)
+  visor.addEventListener('close', () => {
+    if (origem && !origem.closest('[aria-hidden="true"]')) origem.focus({ preventScroll: true });
+  });
+}
+
+/* Clona a lista de itens do letreiro que só tem uma cópia, escondida de leitores de tela e do Tab */
+function iniciarLetreiro() {
+  document.querySelectorAll('.letreiro__trilho').forEach((trilho) => {
+    if (trilho.children.length > 1) return;
+    const original = trilho.firstElementChild;
+    if (!original) return;
+    const copia = original.cloneNode(true);
+    copia.setAttribute('aria-hidden', 'true');
+    copia.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
+    trilho.append(copia);
+  });
 }
 
 /* O texto de cada seção surge aos poucos, junto com a rolagem: rótulo, título, apoio, cartões,
@@ -528,6 +543,7 @@ seguro('seção atual', iniciarSecaoAtual);
 seguro('arte', iniciarArte);
 seguro('empilhamento', iniciarEmpilhamento);
 seguro('cubo', iniciarCubo);
+seguro('letreiro', iniciarLetreiro);
 seguro('visor', iniciarVisor);
 seguro('casos', iniciarCasos);
 seguro('whatsapp fixo', iniciarWhatsFixo);
